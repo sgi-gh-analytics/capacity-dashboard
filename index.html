@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IT Workforce Utilization Dashboard</title>
+<script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel">
+const { useState, useMemo, useCallback, useEffect } = React;
+
+const RAW = [["Analytics Report Developer","1. Auto Fund Rate Program","2025-Dec",1.0,0.05,0.05],["Analytics Report Developer","1. Auto Fund Rate Program","2026-Jan",1.0,0.1,0.1],["Analytics Report Developer","1. Auto Fund Rate Program","2026-Feb",1.0,0.1,0.1],["Analytics Report Developer","1. Auto Fund Rate Program","2026-Mar",1.0,0.05,0.0],["Application Architect","1. DRIVE","2025-Sep",3.5,5.0,4.0],["Application Architect","1. DRIVE","2025-Oct",3.5,5.0,4.0],["Application Architect","1. DRIVE","2025-Nov",3.5,5.0,3.25],["Application Architect","1. DRIVE","2025-Dec",3.5,5.0,4.0],["Application Architect","1. DRIVE","2026-Jan",3.5,4.7,3.7],["Application Architect","1. DRIVE","2026-Feb",3.0,4.75,3.75],["Application Architect","1. DRIVE","2026-Mar",3.0,4.75,3.7],["Application Architect","1. DRIVE","2026-Apr",3.0,4.75,3.7],["Application Architect","1. DRIVE","2026-May",3.0,4.75,3.7],["Application Architect","1. DRIVE","2026-Jun",2.5,3.9,2.9],["Application Architect","1. DRIVE","2026-Jul",2.5,3.9,2.9],["Application Architect","1. DRIVE","2026-Aug",2.5,3.9,2.9],["Application Architect","1. DRIVE","2026-Sep",3.0,3.9,2.9],["Application Architect","1. Legacy Technology","2026-Feb",0.5,0.1,0.1],["Application Architect","1. Legacy Technology","2026-Mar",0.5,0.1,0.1],["Application Architect","1. Legacy Technology","2026-Apr",0.5,0.1,0.1],["Application Architect","1. Legacy Technology","2026-May",0.5,0.1,0.1],["Application Architect","1. Legacy Technology","2026-Jun",0.5,0.1,0.1],["Application Architect","1. Legacy Technology","2026-Jul",0.5,0.1,0.1],["Application Architect","1. Legacy Technology","2026-Aug",0.5,0.1,0.1],["Application Architect","2. New Admin Fees","2026-Mar",0.5,0.2,0.2],["Application Architect","2. New Admin Fees","2026-Apr",0.5,0.05,0.05],["Application Architect","2. New Admin Fees","2026-May",0.5,0.05,0.05],["Application Architect","2. New Admin Fees","2026-Jun",0.5,0.05,0.05],["Application Architect","2. New Admin Fees","2026-Jul",0.5,0.05,0.05],["Application Architect","2. New Admin Fees","2026-Aug",0.5,0.05,0.05],["Application Architect","2. New Admin Fees","2026-Sep",0.5,0.05,0.05],["Application Architect","2. New Admin Fees","2026-Oct",0.5,0.05,0.05],["Application Architect","2. New Admin Fees","2026-Nov",0.5,0.05,0.05],["Application Architect","3. Deductible","2026-Mar",0.5,0.25,0.25],["Application Architect","3. Deductible","2026-Apr",0.5,0.1,0.1],["Application Architect","3. Deductible","2026-May",0.5,0.05,0.05],["Application Architect","3. Deductible","2026-Jun",0.5,0.05,0.05],["Application Architect","3. Deductible","2026-Jul",0.5,0.05,0.05],["Application Architect","3. Deductible","2026-Aug",0.5,0.05,0.05],["Application Architect","3. Deductible","2026-Sep",0.5,0.05,0.05],["Application Architect","3. Deductible","2026-Oct",0.5,0.05,0.05],["Application Architect","3. Deductible","2026-Nov",0.5,0.05,0.05],["Application Architect","6. International Registration Plan (IRP)","2025-Sep",0.5,0.15,0.15],["Application Architect","6. International Registration Plan (IRP)","2025-Oct",0.5,0.15,0.15],["Application Architect","6. International Registration Plan (IRP)","2025-Nov",0.5,0.1,0.1],["Application Architect","6. International Registration Plan (IRP)","2025-Dec",0.5,0.1,0.1],["Application Architect","6. International Registration Plan (IRP)","2026-Jan",0.5,0.3,0.1],["Application Architect","6. International Registration Plan (IRP)","2026-Feb",0.5,0.1,0.1],["Application Architect","6. International Registration Plan (IRP)","2026-Mar",0.5,0.2,0.2],["Application Architect","6. International Registration Plan (IRP)","2026-Apr",0.5,0.2,0.2],["Application Architect","6. International Registration Plan (IRP)","2026-May",0.5,0.2,0.2],["Application Architect","6. International Registration Plan (IRP)","2026-Jun",1.0,0.2,0.2],["Application Architect","6. International Registration Plan (IRP)","2026-Jul",1.0,0.2,0.2],["Application Architect","6. International Registration Plan (IRP)","2026-Aug",1.0,0.2,0.1],["Application Architect","6. International Registration Plan (IRP)","2026-Sep",1.0,0.2,0.1],["Application Architect","6. International Registration Plan (IRP)","2026-Oct",1.0,0.2,0.1],["Application Architect","6. International Registration Plan (IRP)","2026-Nov",1.0,0.2,0.1],["Application Architect","6. International Registration Plan (IRP)","2026-Dec",1.0,0.2,0.1],["Business Analyst","1. DRIVE","2025-Sep",8.0,9.2,9.0],["Business Analyst","1. DRIVE","2025-Oct",8.0,9.2,9.0],["Business Analyst","1. DRIVE","2025-Nov",8.0,9.2,9.0],["Business Analyst","1. DRIVE","2025-Dec",8.0,9.2,9.0],["Business Analyst","1. DRIVE","2026-Jan",8.0,8.4,8.4],["Business Analyst","1. DRIVE","2026-Feb",8.0,8.45,8.45],["Business Analyst","1. DRIVE","2026-Mar",7.8333,8.4,8.1],["Business Analyst","1. DRIVE","2026-Apr",7.3333,7.7,7.6],["Business Analyst","1. DRIVE","2026-May",5.3333,4.7,4.65],["Business Analyst","1. DRIVE","2026-Jun",5.3333,4.7,4.65],["Business Analyst","1. DRIVE","2026-Jul",5.0,4.0,4.0],["Business Analyst","1. DRIVE","2026-Aug",5.0,4.0,4.0],["Business Analyst","1. DRIVE","2026-Sep",5.0,4.0,4.0],["Business Analyst","1. GW Insurance Suite Stabilization","2025-Sep",7.0,0.6222,4.2],["Business Analyst","1. GW Insurance Suite Stabilization","2025-Oct",7.0,0.6222,4.2],["Business Analyst","1. GW Insurance Suite Stabilization","2025-Nov",7.0,0.6222,4.2],["Business Analyst","1. GW Insurance Suite Stabilization","2025-Dec",6.0,0.6,4.1],["Business Analyst","1. GW Insurance Suite Stabilization","2026-Jan",7.5,0.72,6.25],["Business Analyst","1. GW Insurance Suite Stabilization","2026-Feb",7.5,0.72,6.8],["Business Analyst","1. GW Insurance Suite Stabilization","2026-Mar",5.8333,6.96,6.4],["Business Analyst","1. GW Insurance Suite Stabilization","2026-Apr",5.8333,6.96,6.75],["Business Analyst","1. GW Insurance Suite Stabilization","2026-May",5.8333,6.96,6.75],["Business Analyst","1. GW Insurance Suite Stabilization","2026-Jun",6.5,6.96,6.8],["Business Analyst","1. GW Insurance Suite Stabilization","2026-Jul",7.0,6.96,6.8],["Business Analyst","1. GW Insurance Suite Stabilization","2026-Aug",8.0,7.16,7.05],["Business Analyst","1. GW Insurance Suite Stabilization","2026-Sep",8.0,7.16,7.05],["Business Analyst","1. GW Insurance Suite Stabilization","2026-Oct",7.0,7.16,7.0],["Business Analyst","1. GW Insurance Suite Stabilization","2026-Nov",7.5,7.2,7.0],["Business Analyst","1. GW Insurance Suite Stabilization","2026-Dec",8.0,7.24,7.05],["Business Analyst","2. New Admin Fees","2026-Mar",0.6667,0.35,0.35],["Business Analyst","2. New Admin Fees","2026-Apr",0.6667,0.15,0.15],["Business Analyst","2. New Admin Fees","2026-May",0.6667,0.1,0.1],["Business Analyst","2. New Admin Fees","2026-Jun",0.3333,0.05,0.05],["Business Analyst","2. New Admin Fees","2026-Jul",0.5,0.05,0.05],["Business Analyst","2. New Admin Fees","2026-Aug",0.5,0.05,0.05],["Business Analyst","2. New Admin Fees","2026-Sep",0.5,0.05,0.05],["Business Analyst","2. New Admin Fees","2026-Oct",0.5,0.05,0.05],["Business Analyst","2. New Admin Fees","2026-Nov",0.5,0.05,0.05],["Business Analyst","2. SK Auto Claims Co-Existence Phase 1","2026-Mar",1.0,0.5,0.5],["Business Analyst","2. SK Auto Claims Co-Existence Phase 1","2026-Apr",1.0,0.75,0.5],["Business Analyst","2. SK Auto Claims Co-Existence Phase 1","2026-May",1.0,0.75,0.5],["Business Analyst","2. SK Auto Claims Co-Existence Phase 1","2026-Jun",1.0,0.75,0.5],["Business Analyst","2. SK Auto Claims Co-Existence Phase 1","2026-Jul",1.0,0.75,0.5],["Business Analyst","3. Deductible","2026-Mar",0.8333,0.35,0.35],["Business Analyst","3. Deductible","2026-Apr",0.8333,0.1,0.1],["Business Analyst","3. Deductible","2026-May",0.8333,0.1,0.1],["Business Analyst","3. Deductible","2026-Jun",0.5,0.05,0.05],["Business Analyst","3. Deductible","2026-Oct",1.0,0.1,0.1],["Business Analyst","3. Deductible","2026-Nov",0.5,0.05,0.05],["Business Analyst","5. Permit Routing","2025-Sep",0.5,0.15,0.15],["Business Analyst","5. Permit Routing","2025-Oct",0.5,0.3,0.3],["Business Analyst","5. Permit Routing","2025-Nov",0.5,0.3,0.3],["Business Analyst","5. Permit Routing","2025-Dec",0.5,0.3,0.3],["Business Analyst","5. Permit Routing","2026-Jan",0.5,0.25,0.25],["Business Analyst","5. Permit Routing","2026-Feb",0.5,0.25,0.25],["Business Analyst","5. Permit Routing","2026-Mar",0.5,0.4,0.4],["Business Analyst","5. Permit Routing","2026-Apr",1.0,0.4,0.4],["Business Analyst","5. Permit Routing","2026-May",1.0,0.3,0.4],["Business Analyst","5. Permit Routing","2026-Jun",1.0,0.3,0.4],["Business Analyst","5. Permit Routing","2026-Jul",1.0,0.3,0.4],["Business Analyst","5. Permit Routing","2026-Aug",1.0,0.3,0.4],["Business Analyst","5. Permit Routing","2026-Sep",1.0,0.3,0.4],["Business Analyst","5. Permit Routing","2026-Oct",1.0,0.3,0.4],["Business Analyst","6. International Registration Plan (IRP)","2025-Sep",0.5,0.15,0.15],["Business Analyst","6. International Registration Plan (IRP)","2025-Oct",0.5,0.25,0.25],["Business Analyst","6. International Registration Plan (IRP)","2025-Nov",0.5,0.25,0.25],["Business Analyst","6. International Registration Plan (IRP)","2025-Dec",0.5,0.25,0.25],["Business Analyst","6. International Registration Plan (IRP)","2026-Jan",0.5,0.3,0.3],["Business Analyst","6. International Registration Plan (IRP)","2026-Feb",0.5,0.3,0.3],["Business Analyst","6. International Registration Plan (IRP)","2026-Mar",0.3333,0.3,0.3],["Business Analyst","6. International Registration Plan (IRP)","2026-Apr",0.3333,0.3,0.3],["Business Analyst","6. International Registration Plan (IRP)","2026-May",0.3333,0.3,0.3],["Business Analyst","6. International Registration Plan (IRP)","2026-Jun",0.3333,0.3,0.3],["Business Analyst","6. International Registration Plan (IRP)","2026-Jul",0.5,0.3,0.3],["Business Analyst","6. International Registration Plan (IRP)","2026-Aug",0.5,0.3,0.3],["Business Analyst","6. International Registration Plan (IRP)","2026-Sep",0.5,0.3,0.3],["Business Analyst","6. International Registration Plan (IRP)","2026-Oct",0.5,0.3,0.3],["Business Analyst","6. International Registration Plan (IRP)","2026-Nov",0.5,0.3,0.3],["Business Analyst","6. International Registration Plan (IRP)","2026-Dec",1.0,0.3,0.3],["Business Analyst","6. International Registration Plan (IRP)","2027-Jan",1.0,0.3,0.3],["Business Analyst","6. International Registration Plan (IRP)","2027-Feb",1.0,0.3,0.3],["Business Analyst","6. RTDX","2026-Jan",0.5,0.25,0.25],["Business Analyst","6. RTDX","2026-Feb",0.5,0.25,0.25],["Business Relationship Manager","1. DRIVE","2026-Jan",0.3929,0.9333,1.2],["Business Relationship Manager","1. DRIVE","2026-Feb",0.3929,0.9333,1.2],["Business Relationship Manager","1. DRIVE","2026-Mar",0.2778,0.9333,1.2],["Business Relationship Manager","1. DRIVE","2026-Apr",0.2917,0.9333,1.2],["Business Relationship Manager","1. DRIVE","2026-May",0.4167,0.9333,1.2],["Business Relationship Manager","1. DRIVE","2026-Jun",0.4167,0.9333,1.2],["Business Relationship Manager","1. DRIVE","2026-Jul",0.5,0.9333,1.2],["Business Relationship Manager","1. DRIVE","2026-Aug",0.5,0.9333,1.2],["Business Relationship Manager","1. DRIVE","2026-Sep",0.5,0.9333,1.2],["Business Relationship Manager","1. GW Insurance Suite Stabilization","2026-Jan",0.3429,0.9667,0.75],["Business Relationship Manager","1. GW Insurance Suite Stabilization","2026-Feb",0.2857,0.3,0.25],["Business Relationship Manager","1. GW Insurance Suite Stabilization","2026-Mar",0.2111,0.6667,0.62],["Business Relationship Manager","1. GW Insurance Suite Stabilization","2026-Apr",0.225,0.6667,0.72],["Business Relationship Manager","1. GW Insurance Suite Stabilization","2026-May",0.2917,0.6667,0.8],["Business Relationship Manager","1. GW Insurance Suite Stabilization","2026-Jun",0.2917,0.6667,0.8],["Business Relationship Manager","1. GW Insurance Suite Stabilization","2026-Jul",0.4167,0.7333,0.9],["Business Relationship Manager","1. GW Insurance Suite Stabilization","2026-Aug",0.4167,0.7333,0.9],["Business Relationship Manager","1. GW Insurance Suite Stabilization","2026-Sep",0.45,0.7333,0.9],["Business Relationship Manager","1. GW Insurance Suite Stabilization","2026-Oct",0.75,0.7333,0.9],["Business Relationship Manager","1. GW Insurance Suite Stabilization","2026-Nov",0.4167,0.9667,1.21],["Business Relationship Manager","1. GW Insurance Suite Stabilization","2026-Dec",0.8333,0.9667,1.25],["Business Relationship Manager","1. Legacy Technology","2025-Sep",1.9167,0.4,0.4],["Business Relationship Manager","1. Legacy Technology","2025-Oct",1.9167,0.4,0.4],["Business Relationship Manager","1. Legacy Technology","2025-Nov",1.8333,0.4,0.4],["Business Relationship Manager","1. Legacy Technology","2025-Dec",1.8333,0.4,0.4],["Business Relationship Manager","1. Legacy Technology","2026-Jan",1.5929,0.4,0.3],["Business Relationship Manager","1. Legacy Technology","2026-Feb",1.0357,0.1667,0.15],["Business Relationship Manager","1. Legacy Technology","2026-Mar",0.7111,0.1667,0.15],["Business Relationship Manager","1. Legacy Technology","2026-Apr",0.725,0.1667,0.15],["Business Relationship Manager","1. Legacy Technology","2026-May",1.0417,0.1667,0.15],["Business Relationship Manager","1. Legacy Technology","2026-Jun",1.0417,0.1667,0.15],["Business Relationship Manager","1. Legacy Technology","2026-Jul",1.1667,0.1667,0.15],["Business Relationship Manager","1. Legacy Technology","2026-Aug",1.1667,0.1667,0.15],["Business Relationship Manager","1. Legacy Technology","2026-Sep",1.2,0.2,0.15],["Business Relationship Manager","1. Ontario Auto Reform","2025-Jul",0.5,0.1,0.1],["Business Relationship Manager","1. Ontario Auto Reform","2025-Aug",0.8333,0.3,0.3],["Business Relationship Manager","1. Ontario Auto Reform","2025-Sep",0.5833,0.3,0.3],["Business Relationship Manager","1. Ontario Auto Reform","2025-Oct",0.5833,0.3,0.3],["Business Relationship Manager","1. Ontario Auto Reform","2025-Nov",0.5,0.3,0.3],["Business Relationship Manager","1. Ontario Auto Reform","2025-Dec",0.5,0.3,0.3],["Business Relationship Manager","1. Ontario Auto Reform","2026-Jan",0.3429,0.3,0.3],["Business Relationship Manager","1. Ontario Auto Reform","2026-Feb",0.2857,0.3,0.3],["Business Relationship Manager","1. Ontario Auto Reform","2026-Mar",0.2111,0.3,0.3],["Business Relationship Manager","1. Ontario Auto Reform","2026-Apr",0.225,0.3,0.3],["Business Relationship Manager","1. Ontario Auto Reform","2026-May",0.2917,0.3,0.3],["Business Relationship Manager","1. Ontario Auto Reform","2026-Jun",0.2917,0.3,0.3],["Business Relationship Manager","2. New Admin Fees","2026-Mar",1.4222,0.1,0.16],["Business Relationship Manager","2. New Admin Fees","2026-Apr",1.45,0.1,0.16],["Business Relationship Manager","2. New Admin Fees","2026-Nov",2.1667,0.1,0.16],["Business Relationship Manager","3. SK Auto Claims Co-Existence Phase 2","2026-Mar",0.1,1.0,0.05],["Business Relationship Manager","3. SK Auto Claims Co-Existence Phase 2","2026-Apr",0.1,0.25,0.25],["Business Relationship Manager","3. SK Auto Claims Co-Existence Phase 2","2026-May",0.125,0.25,0.25],["Business Relationship Manager","3. SK Auto Claims Co-Existence Phase 2","2026-Jun",0.125,0.25,0.25],["Business Relationship Manager","3. SK Auto Claims Co-Existence Phase 2","2026-Jul",0.1667,0.25,0.25],["Business Relationship Manager","3. SK Auto Claims Co-Existence Phase 2","2026-Aug",0.1667,0.25,0.25],["Business Relationship Manager","3. SK Auto Claims Co-Existence Phase 2","2026-Sep",0.2,0.25,0.25],["Business Relationship Manager","3. SK Auto Claims Co-Existence Phase 2","2026-Oct",0.25,0.25,0.25],["Business Relationship Manager","3. SK Auto Claims Co-Existence Phase 2","2026-Nov",0.1667,0.25,0.25],["Business Relationship Manager","3. SK Auto Claims Co-Existence Phase 2","2026-Dec",0.3333,0.25,0.25],["Business Relationship Manager","3. SK Auto Claims Co-Existence Phase 2","2027-Jan",0.5,0.25,0.25],["Business Relationship Manager","4. FRISS Claims Screening (Fraud)","2025-Jun",1.0,0.25,0.1],["Business Relationship Manager","4. FRISS Claims Screening (Fraud)","2025-Jul",0.5,0.25,0.1],["Business Relationship Manager","4. FRISS Claims Screening (Fraud)","2025-Aug",0.5,0.25,0.1],["Business Relationship Manager","4. FRISS Claims Screening (Fraud)","2025-Sep",0.3333,0.1,0.1],["Business Relationship Manager","4. FRISS Claims Screening (Fraud)","2025-Oct",0.3333,0.1,0.1],["Business Relationship Manager","4. FRISS Claims Screening (Fraud)","2025-Nov",0.25,0.1,0.1],["Business Relationship Manager","4. FRISS Claims Screening (Fraud)","2025-Dec",0.25,0.1,0.1],["Business Relationship Manager","4. FRISS Claims Screening (Fraud)","2026-Jan",0.2,0.1,0.1],["Business Relationship Manager","4. FRISS Claims Screening (Fraud)","2026-Feb",0.1429,0.1,0.1],["Business Relationship Manager","4. FRISS Claims Screening (Fraud)","2026-Mar",0.1,0.1,0.1],["Business Relationship Manager","4. FRISS Claims Screening (Fraud)","2026-Apr",0.1,0.1,0.1],["Business Relationship Manager","4. FRISS Claims Screening (Fraud)","2026-May",0.125,0.1,0.1],["Business Relationship Manager","4. FRISS Claims Screening (Fraud)","2026-Jun",0.125,0.1,0.1],["Business Relationship Manager","4. FRISS Claims Screening (Fraud)","2026-Jul",0.1667,0.1,0.1],["Business Relationship Manager","4. FRISS Claims Screening (Fraud)","2026-Aug",0.1667,0.1,0.1],["Business Relationship Manager","4. Online Claims Submission Enhancements","2026-Feb",0.1429,0.1,0.1],["Business Relationship Manager","4. Online Claims Submission Enhancements","2026-Mar",0.1,0.1,0.1],["Business Relationship Manager","4. Online Claims Submission Enhancements","2026-Apr",0.1,0.1,0.1],["Business Relationship Manager","4. Online Claims Submission Enhancements","2026-May",0.125,0.1,0.1],["Business Relationship Manager","4. Online Claims Submission Enhancements","2026-Jun",0.125,0.1,0.1],["Business Relationship Manager","4. Online Claims Submission Enhancements","2026-Jul",0.1667,0.1,0.1],["Business Relationship Manager","4. Online Claims Submission Enhancements","2026-Aug",0.1667,0.1,0.1],["Business Relationship Manager","4. Online Claims Submission Enhancements","2026-Sep",0.2,0.1,0.1],["Business Relationship Manager","4. Online Claims Submission Enhancements","2026-Oct",0.25,0.1,0.1],["Business Relationship Manager","4. Online Claims Submission Enhancements","2026-Nov",0.1667,0.1,0.1],["Business Relationship Manager","5. Commercial Property Quote Integration with ARS","2025-Nov",0.25,0.15,0.15],["Business Relationship Manager","5. Commercial Property Quote Integration with ARS","2025-Dec",0.25,0.15,0.15],["Business Relationship Manager","5. Commercial Property Quote Integration with ARS","2026-Jan",0.2,0.15,0.05],["Business Relationship Manager","5. Commercial Property Quote Integration with ARS","2026-Feb",0.1429,0.05,0.05],["Business Relationship Manager","5. Commercial Property Quote Integration with ARS","2026-Mar",0.1,0.05,0.05],["Business Relationship Manager","5. Commercial Property Quote Integration with ARS","2026-Apr",0.1,0.05,0.05],["Business Relationship Manager","5. Commercial Property Quote Integration with ARS","2026-May",0.125,0.05,0.05],["Business Relationship Manager","5. Commercial Property Quote Integration with ARS","2026-Jun",0.125,0.05,0.05],["Business Relationship Manager","5. Finance: Automation of Issuer and Broker Payments","2026-Feb",0.5,0.15,0.15],["Business Relationship Manager","5. Finance: Automation of Issuer and Broker Payments","2026-May",0.5,0.15,0.15],["Business Relationship Manager","5. Finance: Automation of Issuer and Broker Payments","2026-Jun",0.5,0.15,0.15],["Business Relationship Manager","5. Finance: Automation of Issuer and Broker Payments","2026-Jul",0.5,0.15,0.15],["Business Relationship Manager","5. Finance: Automation of Issuer and Broker Payments","2026-Aug",0.5,0.15,0.15],["Business Relationship Manager","5. Finance: Automation of Issuer and Broker Payments","2026-Sep",0.5,0.15,0.15],["Business Relationship Manager","5. Finance: Automation of Issuer and Broker Payments","2026-Oct",1.0,0.15,0.15],["Business Relationship Manager","5. Finance: Automation of Issuer and Broker Payments","2026-Nov",0.3333,0.15,0.15],["Business Relationship Manager","5. Permit Routing","2025-Aug",0.5,0.15,0.15],["Business Relationship Manager","5. Permit Routing","2025-Sep",0.3333,0.15,0.15],["Business Relationship Manager","5. Permit Routing","2025-Oct",0.3333,0.15,0.15],["Business Relationship Manager","5. Permit Routing","2025-Nov",0.3333,0.15,0.15],["Business Relationship Manager","5. Permit Routing","2025-Dec",0.3333,0.1,0.1],["Business Relationship Manager","5. Permit Routing","2026-Jan",0.25,0.1,0.1],["Business Relationship Manager","5. Permit Routing","2026-Feb",0.25,0.05,0.5],["Business Relationship Manager","5. Permit Routing","2026-Mar",0.1667,0.05,0.05],["Business Relationship Manager","5. Permit Routing","2026-Apr",0.1667,0.05,0.05],["Business Relationship Manager","5. Permit Routing","2026-May",0.25,0.05,0.05],["Business Relationship Manager","5. Permit Routing","2026-Jun",0.25,0.05,0.05],["Business Relationship Manager","5. Permit Routing","2026-Jul",0.25,0.05,0.05],["Business Relationship Manager","5. Permit Routing","2026-Aug",0.25,0.05,0.05],["Business Relationship Manager","5. Permit Routing","2026-Sep",0.25,0.05,0.05],["Business Relationship Manager","5. Permit Routing","2026-Oct",0.5,0.05,0.05],["Business Relationship Manager","6. International Registration Plan (IRP)","2025-Aug",0.5,0.15,0.2],["Business Relationship Manager","6. International Registration Plan (IRP)","2025-Sep",0.3333,0.15,0.2],["Business Relationship Manager","6. International Registration Plan (IRP)","2025-Oct",0.3333,0.15,0.2],["Business Relationship Manager","6. International Registration Plan (IRP)","2025-Nov",0.3333,0.15,0.2],["Business Relationship Manager","6. International Registration Plan (IRP)","2025-Dec",0.3333,0.15,0.2],["Business Relationship Manager","6. International Registration Plan (IRP)","2026-Jan",0.25,0.1,0.1],["Business Relationship Manager","6. International Registration Plan (IRP)","2026-Feb",0.25,0.05,0.5],["Business Relationship Manager","6. International Registration Plan (IRP)","2026-Mar",0.1667,0.05,0.05],["Business Relationship Manager","6. International Registration Plan (IRP)","2026-Apr",0.1667,0.05,0.05],["Business Relationship Manager","6. International Registration Plan (IRP)","2026-May",0.25,0.05,0.05],["Business Relationship Manager","6. International Registration Plan (IRP)","2026-Jun",0.25,0.05,0.05],["Business Relationship Manager","6. International Registration Plan (IRP)","2026-Jul",0.25,0.05,0.05],["Business Relationship Manager","6. International Registration Plan (IRP)","2026-Aug",0.25,0.05,0.05],["Business Relationship Manager","6. International Registration Plan (IRP)","2026-Sep",0.25,0.05,0.05],["Business Relationship Manager","6. International Registration Plan (IRP)","2026-Oct",0.5,0.05,0.05],["Business Relationship Manager","6. International Registration Plan (IRP)","2026-Nov",0.3333,0.05,0.05],["Business Relationship Manager","6. International Registration Plan (IRP)","2026-Dec",1.0,0.05,0.05],["Business Relationship Manager","6. International Registration Plan (IRP)","2027-Jan",1.0,0.2,0.05],["Business Relationship Manager","6. International Registration Plan (IRP)","2027-Feb",1.0,0.2,0.05],["Business Relationship Manager","6. RTDX","2025-Jul",0.5,0.25,0.25],["Business Relationship Manager","6. RTDX","2025-Aug",0.3333,0.5,0.5],["Business Relationship Manager","6. RTDX","2025-Sep",0.25,0.5,0.5],["Business Relationship Manager","6. RTDX","2025-Oct",0.25,0.5,0.5],["Business Relationship Manager","6. RTDX","2025-Nov",0.25,0.5,0.5],["Business Relationship Manager","6. RTDX","2025-Dec",0.25,0.5,0.5],["Business Relationship Manager","6. RTDX","2026-Jan",0.1429,0.5,0.4],["Business Relationship Manager","6. RTDX","2026-Feb",0.1429,0.5,0.5],["Business Relationship Manager","6. RTDX","2026-Mar",0.1111,0.1,0.1],["Business Relationship Manager","7. Commercial Umbrella","2025-Jul",0.5,0.2,0.1],["Business Relationship Manager","7. Commercial Umbrella","2025-Aug",0.3333,0.2,0.1],["Business Relationship Manager","7. Commercial Umbrella","2025-Sep",0.25,0.1,0.1],["Business Relationship Manager","7. Commercial Umbrella","2025-Oct",0.25,0.1,0.1],["Business Relationship Manager","7. Commercial Umbrella","2025-Nov",0.25,0.2,0.1],["Business Relationship Manager","7. Commercial Umbrella","2025-Dec",0.25,0.2,0.05],["Business Relationship Manager","7. Commercial Umbrella","2026-Jan",0.1429,0.2,0.05],["Business Relationship Manager","7. Commercial Umbrella","2026-Feb",0.1429,0.05,0.05],["Business Relationship Manager","7. Commercial Umbrella","2026-Mar",0.1111,0.05,0.05],["Business Relationship Manager","7. Commercial Umbrella","2026-Apr",0.125,0.05,0.05],["Business Relationship Manager","7. Commercial Umbrella","2026-May",0.1667,0.05,0.05],["Business Relationship Manager","7. Commercial Umbrella","2026-Jun",0.1667,0.05,0.05],["Business Relationship Manager","8. Product Performance Remediation","2026-Jan",0.1429,0.75,0.1],["Business Relationship Manager","8. Product Performance Remediation","2026-Feb",0.2857,0.35,0.35],["Business Relationship Manager","8. Product Performance Remediation","2026-Mar",0.2111,0.35,0.35],["Business Relationship Manager","8. Product Performance Remediation","2026-Apr",0.225,0.35,0.35],["Business Relationship Manager","8. Product Performance Remediation","2026-May",0.2917,0.35,0.35],["Business Relationship Manager","8. Product Performance Remediation","2026-Jun",0.2917,0.35,0.35],["Business Relationship Manager","8. Product Performance Remediation","2026-Jul",0.4167,0.35,0.35],["Business Relationship Manager","8. Product Performance Remediation","2026-Aug",0.4167,0.35,0.35],["Business Relationship Manager","8. Product Performance Remediation","2026-Sep",0.45,0.35,0.35],["Business Relationship Manager","8. Product Performance Remediation","2026-Oct",0.75,0.35,0.35],["Business Relationship Manager","8. Product Performance Remediation","2026-Nov",0.4167,0.35,0.35],["Business Relationship Manager","8. Product Performance Remediation","2026-Dec",0.8333,0.35,0.35],["Business Relationship Manager","8. Product Performance Remediation","2027-Jan",1.5,0.35,0.35],["Business Relationship Manager","8. Product Performance Remediation","2027-Feb",2.0,0.35,0.35],["Business Relationship Manager","8. Product Performance Remediation","2027-Mar",2.0,0.0,0.35],["Business Relationship Manager","8. Product Performance Remediation","2027-Apr",2.0,0.0,0.35],["Business Relationship Manager","8. Product Performance Remediation","2027-May",2.0,0.0,0.35],["Business Relationship Manager","8. Product Performance Remediation","2027-Jun",2.0,0.0,0.35],["Configuration Analyst","3. OnDemand Migration","2025-Sep",1.0,0.1,0.1],["Configuration Analyst","3. OnDemand Migration","2025-Oct",1.0,0.1,0.1],["Configuration Analyst","3. OnDemand Migration","2025-Nov",1.0,0.1,0.1],["Configuration Analyst","3. OnDemand Migration","2025-Dec",1.0,0.1,0.1],["Configuration Analyst","3. OnDemand Migration","2026-Jan",0.5,0.1,0.1],["Configuration Analyst","3. OnDemand Migration","2026-Feb",0.5,0.1,0.1],["Configuration Analyst","3. OnDemand Migration","2026-Mar",0.5,0.1,0.1],["Configuration Analyst","4. Liberty Data Migration","2026-Jan",0.5,0.15,0.15],["Configuration Analyst","4. Liberty Data Migration","2026-Feb",0.5,0.15,0.15],["Configuration Analyst","4. Liberty Data Migration","2026-Mar",0.5,0.15,0.15],["Configuration Analyst","4. Liberty Data Migration","2026-Apr",1.0,0.15,0.15],["Contingent Worker","1. Auto Fund Rate Program","2026-Jan",2.5,1.125,1.25],["Contingent Worker","1. Auto Fund Rate Program","2026-Feb",2.5,1.5,1.25],["Contingent Worker","1. Auto Fund Rate Program","2026-Mar",2.5,1.5,1.25],["Contingent Worker","1. GW Insurance Suite Stabilization","2025-Sep",1.0,0.0889,0.8],["Contingent Worker","1. GW Insurance Suite Stabilization","2025-Oct",1.0,0.0889,0.8],["Contingent Worker","1. GW Insurance Suite Stabilization","2025-Nov",1.0,0.0889,0.8],["Contingent Worker","1. GW Insurance Suite Stabilization","2025-Dec",1.0,0.1,0.8],["Contingent Worker","1. GW Insurance Suite Stabilization","2026-Jan",1.0,0.09,0.9],["Contingent Worker","1. GW Insurance Suite Stabilization","2026-Feb",0.5,0.09,0.9],["Contingent Worker","1. GW Insurance Suite Stabilization","2026-Mar",0.25,0.87,0.6],["Contingent Worker","1. GW Insurance Suite Stabilization","2026-Apr",0.25,0.87,0.75],["Contingent Worker","1. GW Insurance Suite Stabilization","2026-May",0.25,0.87,0.75],["Contingent Worker","1. GW Insurance Suite Stabilization","2026-Jun",0.25,0.87,0.75],["Contingent Worker","1. GW Insurance Suite Stabilization","2026-Jul",0.25,0.87,0.75],["Contingent Worker","1. GW Insurance Suite Stabilization","2026-Aug",0.25,0.895,0.75],["Contingent Worker","1. GW Insurance Suite Stabilization","2026-Sep",0.25,0.895,0.75],["Contingent Worker","1. GW Insurance Suite Stabilization","2026-Oct",0.25,0.895,0.75],["Contingent Worker","1. GW Insurance Suite Stabilization","2026-Nov",0.25,0.9,0.8],["Contingent Worker","1. GW Insurance Suite Stabilization","2026-Dec",1.0,0.905,1.0],["Contingent Worker","1. Legacy Technology","2025-Sep",1.0,0.25,0.25],["Contingent Worker","1. Legacy Technology","2025-Oct",1.0,0.25,0.25],["Contingent Worker","1. Legacy Technology","2025-Nov",1.0,0.25,0.25],["Contingent Worker","1. Legacy Technology","2025-Dec",1.0,0.25,0.25],["Contingent Worker","1. Legacy Technology","2026-Jan",1.0,0.25,0.25],["Contingent Worker","1. Legacy Technology","2026-Feb",1.0,0.25,0.25],["Contingent Worker","1. Legacy Technology","2026-Mar",1.0,0.25,0.25],["Contingent Worker","1. Legacy Technology","2026-Apr",1.0,0.25,0.25],["Contingent Worker","1. Legacy Technology","2026-May",1.0,0.25,0.25],["Contingent Worker","2. New Admin Fees","2026-Mar",0.25,0.25,0.25],["Contingent Worker","2. New Admin Fees","2026-Apr",0.25,0.1,0.1],["Contingent Worker","2. New Admin Fees","2026-May",0.25,0.1,0.1],["Contingent Worker","2. New Admin Fees","2026-Jun",0.25,0.1,0.1],["Contingent Worker","2. New Admin Fees","2026-Jul",0.25,0.1,0.1],["Contingent Worker","2. New Admin Fees","2026-Aug",0.25,0.1,0.1],["Contingent Worker","2. New Admin Fees","2026-Sep",0.25,0.1,0.1],["Contingent Worker","2. New Admin Fees","2026-Oct",0.25,0.1,0.1],["Contingent Worker","2. New Admin Fees","2026-Nov",0.25,0.1,0.1],["Contingent Worker","2. PCI Compliance","2026-Jan",1.5,0.35,0.35],["Contingent Worker","2. PCI Compliance","2026-Feb",1.5,0.35,0.35],["Contingent Worker","2. PCI Compliance","2026-Mar",1.5,0.35,0.2],["Contingent Worker","3. Deductible","2026-Mar",0.25,0.25,0.05],["Contingent Worker","3. Deductible","2026-Apr",0.25,0.05,0.05],["Contingent Worker","3. Deductible","2026-May",0.25,0.05,0.05],["Contingent Worker","3. Deductible","2026-Jun",0.25,0.0,0.05],["Contingent Worker","3. Deductible","2026-Jul",0.25,0.0,0.05],["Contingent Worker","3. Deductible","2026-Aug",0.25,0.0,0.05],["Contingent Worker","3. Deductible","2026-Sep",0.25,0.0,0.05],["Contingent Worker","3. Deductible","2026-Oct",0.25,0.05,0.05],["Contingent Worker","3. Deductible","2026-Nov",0.25,0.05,0.05],["Contingent Worker","3. OnDemand Migration","2025-Sep",1.0,0.1,0.1],["Contingent Worker","3. OnDemand Migration","2025-Oct",1.0,0.25,0.25],["Contingent Worker","3. OnDemand Migration","2025-Nov",1.0,0.25,0.25],["Contingent Worker","3. OnDemand Migration","2025-Dec",1.0,0.25,0.25],["Contingent Worker","3. OnDemand Migration","2026-Jan",1.0,0.2,0.25],["Contingent Worker","3. SK Auto Claims Co-Existence Phase 2","2026-Feb",1.0,0.1,0.1],["Contingent Worker","4. Online Claims Submission Enhancements","2026-Feb",0.5,0.1,0.1],["Contingent Worker","4. Online Claims Submission Enhancements","2026-Mar",0.25,0.1,0.1],["Contingent Worker","4. Online Claims Submission Enhancements","2026-Apr",0.25,0.1,0.1],["Contingent Worker","4. Online Claims Submission Enhancements","2026-May",0.25,0.1,0.1],["Contingent Worker","4. Online Claims Submission Enhancements","2026-Jun",0.25,0.1,0.1],["Contingent Worker","4. Online Claims Submission Enhancements","2026-Jul",0.25,0.1,0.1],["Contingent Worker","4. Online Claims Submission Enhancements","2026-Aug",0.25,0.1,0.1],["Contingent Worker","4. Online Claims Submission Enhancements","2026-Sep",0.25,0.1,0.1],["Contingent Worker","4. Online Claims Submission Enhancements","2026-Oct",0.25,0.1,0.1],["Contingent Worker","4. Online Claims Submission Enhancements","2026-Nov",0.25,0.05,0.05],["Cyber Security Architect","1. Legacy Technology","2025-Sep",0.5,0.05,0.1],["Cyber Security Architect","1. Legacy Technology","2025-Oct",0.5,0.05,0.1],["Cyber Security Architect","1. Legacy Technology","2025-Dec",0.5,0.05,0.1],["Cyber Security Architect","1. Legacy Technology","2026-Feb",0.5,0.05,0.05],["Cyber Security Architect","1. Legacy Technology","2026-Mar",0.5,0.05,0.05],["Cyber Security Architect","1. Legacy Technology","2026-Apr",1.0,0.05,0.05],["Cyber Security Architect","1. Legacy Technology","2026-May",1.0,0.05,0.05],["Cyber Security Architect","1. Legacy Technology","2026-Jun",1.0,0.05,0.05],["Cyber Security Architect","1. Legacy Technology","2026-Jul",1.0,0.05,0.05],["Cyber Security Architect","1. Legacy Technology","2026-Aug",1.0,0.05,0.05],["Cyber Security Architect","3. OnDemand Migration","2025-Sep",0.5,0.1,0.1],["Cyber Security Architect","3. OnDemand Migration","2025-Oct",0.5,0.1,0.1],["Cyber Security Architect","3. OnDemand Migration","2025-Nov",1.0,0.1,0.1],["Cyber Security Architect","3. OnDemand Migration","2025-Dec",0.5,0.1,0.1],["Cyber Security Architect","3. OnDemand Migration","2026-Jan",1.0,0.1,0.1],["Cyber Security Architect","3. OnDemand Migration","2026-Feb",0.5,0.1,0.1],["Cyber Security Architect","3. OnDemand Migration","2026-Mar",0.5,0.1,0.1],["Database Platform Admin","6. International Registration Plan (IRP)","2025-Sep",1.0,0.1,0.1],["Database Platform Admin","6. International Registration Plan (IRP)","2025-Oct",1.0,0.1,0.1],["Database Platform Admin","6. International Registration Plan (IRP)","2025-Nov",1.0,0.2,0.2],["Database Platform Admin","6. International Registration Plan (IRP)","2025-Dec",1.0,0.2,0.2],["Database Platform Admin","6. International Registration Plan (IRP)","2026-Jan",1.0,0.2,0.2],["Database Platform Admin","6. International Registration Plan (IRP)","2026-Feb",1.0,0.2,0.2],["Database Platform Admin","6. International Registration Plan (IRP)","2026-Mar",1.0,0.2,0.2],["Database Platform Admin","6. International Registration Plan (IRP)","2026-Apr",1.0,0.2,0.2],["Database Platform Admin","6. International Registration Plan (IRP)","2026-May",1.0,0.2,0.2],["Database Platform Admin","6. International Registration Plan (IRP)","2026-Jun",1.0,0.2,0.2],["Database Platform Admin","6. International Registration Plan (IRP)","2026-Jul",1.0,0.2,0.2],["Database Platform Admin","6. International Registration Plan (IRP)","2026-Aug",1.0,0.2,0.2],["Database Platform Admin","6. International Registration Plan (IRP)","2026-Sep",1.0,0.2,0.2],["Database Platform Admin","6. International Registration Plan (IRP)","2026-Oct",1.0,0.2,0.2],["Database Platform Admin","6. International Registration Plan (IRP)","2026-Nov",1.0,0.2,0.2],["Database Platform Admin","6. International Registration Plan (IRP)","2026-Dec",1.0,0.2,0.2],["Developer","1. DRIVE","2025-Sep",7.0,6.6889,7.0],["Developer","1. DRIVE","2025-Oct",7.0,6.6889,7.0],["Developer","1. DRIVE","2025-Nov",7.0,6.6889,7.0],["Developer","1. DRIVE","2025-Dec",7.0,6.6889,7.0],["Developer","1. DRIVE","2026-Jan",6.0,6.0,6.0],["Developer","1. DRIVE","2026-Feb",6.0,6.0,6.0],["Developer","1. DRIVE","2026-Mar",5.5,6.0,5.75],["Developer","1. DRIVE","2026-Apr",5.5,6.0,5.0],["Developer","1. DRIVE","2026-May",3.5,4.0,3.0],["Developer","1. DRIVE","2026-Jun",2.5,3.0,2.0],["Developer","1. DRIVE","2026-Jul",2.0,2.0,2.0],["Developer","1. DRIVE","2026-Aug",2.0,2.0,2.0],["Developer","1. DRIVE","2026-Sep",2.0,2.0,2.0],["Developer","1. GW Insurance Suite Stabilization","2025-Sep",6.0,3.825,3.8],["Developer","1. GW Insurance Suite Stabilization","2025-Oct",6.0,3.825,3.8],["Developer","1. GW Insurance Suite Stabilization","2025-Nov",6.0,3.825,3.8],["Developer","1. GW Insurance Suite Stabilization","2025-Dec",5.0,3.6429,3.7],["Developer","1. GW Insurance Suite Stabilization","2026-Jan",6.5,5.95,6.2],["Developer","1. GW Insurance Suite Stabilization","2026-Feb",6.5,6.8125,6.75],["Developer","1. GW Insurance Suite Stabilization","2026-Mar",6.5,6.8125,6.75],["Developer","1. GW Insurance Suite Stabilization","2026-Apr",6.5,6.8125,6.75],["Developer","1. GW Insurance Suite Stabilization","2026-May",6.5,6.8125,6.75],["Developer","1. GW Insurance Suite Stabilization","2026-Jun",6.5,6.8125,6.75],["Developer","1. GW Insurance Suite Stabilization","2026-Jul",7.0,7.0,7.0],["Developer","1. GW Insurance Suite Stabilization","2026-Aug",7.0,7.0,7.0],["Developer","1. GW Insurance Suite Stabilization","2026-Sep",7.0,7.0,7.0],["Developer","1. GW Insurance Suite Stabilization","2026-Oct",7.0,7.0,7.0],["Developer","1. GW Insurance Suite Stabilization","2026-Nov",7.0,7.0,7.0],["Developer","1. GW Insurance Suite Stabilization","2026-Dec",7.0,7.0,7.0],["Developer","1. Ontario Auto Reform","2026-Jan",0.5,0.25,0.25],["Developer","1. Ontario Auto Reform","2026-Feb",0.5,0.25,0.25],["Developer","1. Ontario Auto Reform","2026-Mar",0.5,0.25,0.25],["Developer","1. Ontario Auto Reform","2026-Apr",0.5,0.1,0.1],["Developer","1. Ontario Auto Reform","2026-May",0.5,0.1,0.1],["Developer","1. Ontario Auto Reform","2026-Jun",0.5,0.1,0.1],["Developer","2. New Admin Fees","2026-Mar",0.5,0.25,0.25],["Developer","2. New Admin Fees","2026-Apr",0.5,1.0,1.0],["Developer","2. New Admin Fees","2026-May",0.5,1.0,1.0],["Developer","2. New Admin Fees","2026-Jun",0.5,1.0,1.0],["Developer","2. New Admin Fees","2026-Jul",1.0,1.0,1.0],["Developer","2. New Admin Fees","2026-Aug",1.0,1.0,1.0],["Developer","2. New Admin Fees","2026-Sep",1.0,0.5,0.5],["Developer","2. New Admin Fees","2026-Oct",1.0,1.0,1.0],["Intermediate Developer","1. DRIVE","2025-Sep",1.0,0.9556,1.0],["Intermediate Developer","1. DRIVE","2025-Oct",1.0,0.9556,1.0],["Intermediate Developer","1. DRIVE","2025-Nov",1.0,0.9556,1.0],["Intermediate Developer","1. DRIVE","2025-Dec",1.0,0.9556,1.0],["Intermediate Developer","1. DRIVE","2026-Jan",14.0,14.44,14.4],["Intermediate Developer","1. DRIVE","2026-Feb",14.0,14.44,14.4],["Intermediate Developer","1. DRIVE","2026-Mar",13.3333,14.44,13.4],["Intermediate Developer","1. DRIVE","2026-Apr",10.3333,11.4,10.4],["Intermediate Developer","1. DRIVE","2026-May",8.0,7.9,7.9],["Intermediate Developer","1. DRIVE","2026-Jun",8.0,7.9,7.9],["Intermediate Developer","1. DRIVE","2026-Jul",8.0,7.9,7.9],["Intermediate Developer","1. DRIVE","2026-Aug",8.0,7.9,7.9],["Intermediate Developer","1. DRIVE","2026-Sep",8.0,7.9,7.9],["Intermediate Developer","1. GW Insurance Suite Stabilization","2025-Sep",8.0,4.3,4.5],["Intermediate Developer","1. GW Insurance Suite Stabilization","2025-Oct",7.5,4.3,4.5],["Intermediate Developer","1. GW Insurance Suite Stabilization","2025-Nov",7.5,4.3,4.5],["Intermediate Developer","1. GW Insurance Suite Stabilization","2025-Dec",5.5,4.3,4.3],["Intermediate Developer","1. GW Insurance Suite Stabilization","2026-Jan",7.5,6.95,6.95],["Intermediate Developer","1. GW Insurance Suite Stabilization","2026-Feb",7.5,7.2,7.5],["Intermediate Developer","1. GW Insurance Suite Stabilization","2026-Mar",6.8333,7.2,5.8],["Intermediate Developer","1. GW Insurance Suite Stabilization","2026-Apr",7.0,8.25,6.35],["Intermediate Developer","1. GW Insurance Suite Stabilization","2026-May",6.8333,8.4,7.4],["Intermediate Developer","1. GW Insurance Suite Stabilization","2026-Jun",6.8333,8.4,7.4],["Intermediate Developer","1. GW Insurance Suite Stabilization","2026-Jul",8.0,8.5,7.5],["Intermediate Developer","1. GW Insurance Suite Stabilization","2026-Aug",8.0,8.5,7.5],["Intermediate Developer","1. GW Insurance Suite Stabilization","2026-Sep",8.5,8.6,7.6],["Intermediate Developer","1. GW Insurance Suite Stabilization","2026-Oct",9.3333,10.0,9.8],["Intermediate Developer","1. GW Insurance Suite Stabilization","2026-Nov",9.3333,10.0,9.8],["Intermediate Developer","1. GW Insurance Suite Stabilization","2026-Dec",10.0,10.0,10.0],["Intermediate Developer","1. Ontario Auto Reform","2026-Jan",1.0,1.0,1.0],["Intermediate Developer","1. Ontario Auto Reform","2026-Feb",1.0,1.0,1.0],["Intermediate Developer","1. Ontario Auto Reform","2026-Mar",1.0,0.5,0.5],["Intermediate Developer","1. Ontario Auto Reform","2026-Apr",1.0,0.25,0.25],["Intermediate Developer","1. Ontario Auto Reform","2026-May",1.0,0.1,0.1],["Intermediate Developer","1. Ontario Auto Reform","2026-Jun",1.0,0.1,0.1],["Intermediate Developer","2. New Admin Fees","2026-Mar",0.6667,1.0,1.0],["Intermediate Developer","2. New Admin Fees","2026-Apr",0.8333,1.95,1.95],["Intermediate Developer","2. New Admin Fees","2026-May",0.8333,1.45,1.45],["Intermediate Developer","2. New Admin Fees","2026-Jun",0.8333,1.45,1.45],["Intermediate Developer","2. New Admin Fees","2026-Jul",1.0,1.75,1.75],["Intermediate Developer","2. New Admin Fees","2026-Aug",1.0,1.95,1.95],["Intermediate Developer","2. New Admin Fees","2026-Sep",1.0,1.95,1.95],["Intermediate Developer","2. New Admin Fees","2026-Oct",0.8333,0.85,0.85],["Intermediate Developer","2. New Admin Fees","2026-Nov",0.8333,0.85,0.85],["Intermediate Developer","3. Deductible","2026-Mar",0.6667,0.5,0.5],["Intermediate Developer","3. Deductible","2026-Apr",0.3333,0.05,0.05],["Intermediate Developer","3. Deductible","2026-May",0.8333,0.55,0.55],["Intermediate Developer","3. Deductible","2026-Jun",0.8333,0.55,0.55],["Intermediate Developer","3. Deductible","2026-Jul",0.5,0.25,0.25],["Intermediate Developer","3. Deductible","2026-Aug",0.5,0.05,0.05],["Intermediate Developer","3. Deductible","2026-Sep",0.5,0.05,0.05],["Intermediate Developer","3. Deductible","2026-Oct",0.8333,0.35,0.35],["Intermediate Developer","3. Deductible","2026-Nov",0.8333,0.35,0.35],["Intermediate Developer","4. FRISS Claims Screening (Fraud)","2025-Oct",0.5,0.1,0.1],["Intermediate Developer","4. FRISS Claims Screening (Fraud)","2025-Nov",0.5,0.1,0.1],["Intermediate Developer","4. FRISS Claims Screening (Fraud)","2025-Dec",0.5,0.1,0.1],["Intermediate Developer","4. FRISS Claims Screening (Fraud)","2026-Jan",0.5,0.1,0.1],["Intermediate Developer","4. FRISS Claims Screening (Fraud)","2026-Feb",0.5,0.1,0.1],["Intermediate Developer","4. FRISS Claims Screening (Fraud)","2026-Mar",0.5,0.1,0.1],["Intermediate Developer","4. FRISS Claims Screening (Fraud)","2026-Apr",0.5,0.1,0.1],["Intermediate Developer","4. FRISS Claims Screening (Fraud)","2026-May",0.5,0.1,0.1],["Intermediate Developer","4. FRISS Claims Screening (Fraud)","2026-Jun",0.5,0.1,0.1],["Intermediate Developer","4. FRISS Claims Screening (Fraud)","2026-Jul",0.5,0.1,0.1],["Intermediate Developer","4. FRISS Claims Screening (Fraud)","2026-Aug",0.5,0.1,0.1],["Intermediate Developer","6. International Registration Plan (IRP)","2025-Sep",1.0,0.0,0.1],["Intermediate Developer","6. International Registration Plan (IRP)","2025-Oct",1.0,0.0,0.1],["Intermediate Developer","6. International Registration Plan (IRP)","2025-Nov",1.0,0.1,0.1],["Intermediate Developer","6. International Registration Plan (IRP)","2025-Dec",1.0,0.1,0.15],["Intermediate Developer","6. International Registration Plan (IRP)","2026-Mar",1.0,0.1,0.15],["Intermediate Developer","6. International Registration Plan (IRP)","2026-Apr",1.0,0.1,0.15],["Intermediate Developer","6. International Registration Plan (IRP)","2026-May",1.0,0.1,0.15],["Intermediate Developer","6. International Registration Plan (IRP)","2026-Jun",1.0,0.1,0.15],["Intermediate Developer","6. International Registration Plan (IRP)","2026-Jul",1.0,0.1,0.15],["Intermediate Developer","6. International Registration Plan (IRP)","2026-Aug",1.0,0.1,0.15],["Intermediate Developer","6. International Registration Plan (IRP)","2026-Sep",1.0,0.1,0.2],["Intermediate Developer","6. International Registration Plan (IRP)","2026-Oct",1.0,0.1,0.2],["Intermediate Developer","6. International Registration Plan (IRP)","2026-Nov",1.0,0.1,0.2],["Intermediate Developer","6. International Registration Plan (IRP)","2026-Dec",1.0,0.1,0.2],["Leadership SME","1. DRIVE","2025-Sep",3.0,3.0,3.0],["Leadership SME","1. DRIVE","2025-Oct",3.0,3.0,3.0],["Leadership SME","1. DRIVE","2025-Nov",3.0,3.0,3.0],["Leadership SME","1. DRIVE","2025-Dec",3.0,3.0,3.0],["Leadership SME","1. DRIVE","2026-Jan",3.0,2.6,2.6],["Leadership SME","1. DRIVE","2026-Feb",3.0,2.6,2.6],["Leadership SME","1. DRIVE","2026-Mar",3.0,2.6,2.6],["Leadership SME","1. DRIVE","2026-Apr",3.0,2.35,2.35],["Leadership SME","1. DRIVE","2026-May",3.0,1.6,1.6],["Leadership SME","1. DRIVE","2026-Jun",3.0,1.6,1.6],["Leadership SME","1. DRIVE","2026-Jul",2.0,1.1,1.1],["Leadership SME","1. DRIVE","2026-Aug",2.0,1.1,1.1],["Leadership SME","1. DRIVE","2026-Sep",2.0,1.1,1.1],["Leadership SME","1. Legacy Technology","2025-Sep",1.0,0.1,0.1],["Leadership SME","1. Legacy Technology","2025-Oct",1.0,0.1,0.1],["Leadership SME","1. Legacy Technology","2025-Nov",1.0,0.1,0.1],["Leadership SME","1. Legacy Technology","2025-Dec",3.0,0.2,0.25],["Leadership SME","1. Legacy Technology","2026-Jan",3.0,0.2,0.2],["Leadership SME","1. Legacy Technology","2026-Feb",3.0,0.1417,0.2],["Leadership SME","1. Legacy Technology","2026-Mar",3.0,0.1417,0.2],["Leadership SME","1. Legacy Technology","2026-Apr",3.0,0.1417,0.2],["Leadership SME","1. Legacy Technology","2026-May",3.0,0.1417,0.2],["Leadership SME","1. Legacy Technology","2026-Jun",3.0,0.1417,0.2],["Leadership SME","1. Legacy Technology","2026-Jul",3.0,0.1417,0.2],["Leadership SME","1. Legacy Technology","2026-Aug",3.0,0.1417,0.2],["Leadership SME","1. Legacy Technology","2026-Sep",1.0,0.05,0.1],["Leadership SME","1. Ontario Auto Reform","2025-Jul",2.0,0.2,0.2],["Leadership SME","1. Ontario Auto Reform","2025-Aug",2.0,0.2,0.2],["Leadership SME","1. Ontario Auto Reform","2025-Sep",2.3333,0.3,0.3],["Leadership SME","1. Ontario Auto Reform","2025-Oct",2.3333,0.3,0.3],["Leadership SME","1. Ontario Auto Reform","2025-Nov",2.2,0.4,0.4],["Leadership SME","1. Ontario Auto Reform","2025-Dec",2.2,0.4,0.4],["Leadership SME","1. Ontario Auto Reform","2026-Jan",2.2,0.4,0.4],["Leadership SME","1. Ontario Auto Reform","2026-Feb",2.2,0.4,0.4],["Leadership SME","1. Ontario Auto Reform","2026-Mar",2.25,0.4,0.4],["Leadership SME","1. Ontario Auto Reform","2026-Apr",2.2,0.4,0.4],["Leadership SME","1. Ontario Auto Reform","2026-May",2.2,0.4,0.4],["Leadership SME","1. Ontario Auto Reform","2026-Jun",2.2,0.4,0.4],["Leadership SME","2. Alberta Auto Reform","2025-Sep",0.3333,0.1,0.1],["Leadership SME","2. Alberta Auto Reform","2025-Oct",0.3333,0.1,0.1],["Leadership SME","2. Alberta Auto Reform","2025-Nov",0.2,0.1,0.1],["Leadership SME","2. Alberta Auto Reform","2025-Dec",0.2,0.25,0.25],["Leadership SME","2. Alberta Auto Reform","2026-Jan",0.2,0.25,0.25],["Leadership SME","2. Alberta Auto Reform","2026-Feb",0.2,0.25,0.25],["Leadership SME","2. Alberta Auto Reform","2026-Mar",0.25,0.25,0.25],["Leadership SME","2. Alberta Auto Reform","2026-Apr",0.2,0.25,0.25],["Leadership SME","2. Alberta Auto Reform","2026-May",0.2,0.25,0.25],["Leadership SME","2. Alberta Auto Reform","2026-Jun",0.2,0.25,0.25],["Leadership SME","2. Alberta Auto Reform","2026-Jul",0.5,0.25,0.25],["Leadership SME","2. Alberta Auto Reform","2026-Aug",1.0,0.25,0.25],["Leadership SME","2. Alberta Auto Reform","2026-Sep",1.0,0.25,0.25],["Leadership SME","2. Alberta Auto Reform","2026-Oct",1.0,0.25,0.25],["Leadership SME","2. Alberta Auto Reform","2026-Nov",1.0,0.25,0.25],["Leadership SME","2. Alberta Auto Reform","2026-Dec",1.0,0.25,0.25],["Leadership SME","5. Commercial Property Quote Integration with ARS","2025-Nov",0.2,0.15,0.15],["Leadership SME","5. Commercial Property Quote Integration with ARS","2025-Dec",0.2,0.15,0.15],["Leadership SME","5. Commercial Property Quote Integration with ARS","2026-Jan",0.2,0.15,0.15],["Leadership SME","5. Commercial Property Quote Integration with ARS","2026-Feb",0.2,0.15,0.15],["Leadership SME","5. Commercial Property Quote Integration with ARS","2026-Mar",0.25,0.15,0.15],["Leadership SME","5. Commercial Property Quote Integration with ARS","2026-Apr",0.2,0.15,0.15],["Leadership SME","5. Commercial Property Quote Integration with ARS","2026-May",0.2,0.15,0.15],["Leadership SME","5. Commercial Property Quote Integration with ARS","2026-Jun",0.2,0.15,0.15],["Leadership SME","5. Permit Routing","2025-Oct",0.5,0.2,0.2],["Leadership SME","5. Permit Routing","2025-Nov",0.5,0.2,0.2],["Leadership SME","5. Permit Routing","2025-Dec",0.5,0.2,0.2],["Leadership SME","5. Permit Routing","2026-Jan",1.0,0.2,0.2],["Leadership SME","5. Permit Routing","2026-Feb",1.0,0.2,0.2],["Leadership SME","5. Permit Routing","2026-Mar",0.5,0.2,0.2],["Leadership SME","6. International Registration Plan (IRP)","2025-Sep",1.0,0.0,0.1],["Leadership SME","6. International Registration Plan (IRP)","2025-Oct",0.5,0.1,0.1],["Leadership SME","6. International Registration Plan (IRP)","2025-Nov",0.5,0.15,0.1],["Leadership SME","6. International Registration Plan (IRP)","2025-Dec",0.5,0.15,0.1],["Leadership SME","6. International Registration Plan (IRP)","2026-Mar",0.5,0.1,0.0],["Leadership SME","6. International Registration Plan (IRP)","2026-Apr",1.0,0.15,0.0],["Leadership SME","6. International Registration Plan (IRP)","2026-May",1.0,0.15,0.0],["Leadership SME","6. International Registration Plan (IRP)","2026-Jun",1.0,0.15,0.0],["Leadership SME","6. International Registration Plan (IRP)","2026-Jul",1.0,0.15,0.0],["Leadership SME","6. International Registration Plan (IRP)","2026-Aug",1.0,0.15,0.0],["Leadership SME","6. International Registration Plan (IRP)","2026-Sep",1.0,0.15,0.0],["Leadership SME","6. International Registration Plan (IRP)","2026-Oct",1.0,0.15,0.0],["Leadership SME","6. International Registration Plan (IRP)","2026-Nov",1.0,0.1,0.0],["Leadership SME","6. RTDX","2025-Aug",1.0,0.1,0.1],["Leadership SME","6. RTDX","2025-Sep",0.3333,0.1,0.1],["Leadership SME","6. RTDX","2025-Oct",0.3333,0.1,0.1],["Leadership SME","6. RTDX","2025-Nov",0.2,0.1,0.1],["Leadership SME","6. RTDX","2025-Dec",0.2,0.1,0.1],["Leadership SME","6. RTDX","2026-Jan",0.2,0.1,0.1],["Leadership SME","6. RTDX","2026-Feb",0.2,0.1,0.1],["Leadership SME","7. Commercial Umbrella","2025-Nov",0.2,0.1,0.1],["Leadership SME","7. Commercial Umbrella","2025-Dec",0.2,0.1,0.1],["Leadership SME","7. Commercial Umbrella","2026-Jan",0.2,0.1,0.1],["Leadership SME","7. Commercial Umbrella","2026-Feb",0.2,0.1,0.1],["Leadership SME","7. Commercial Umbrella","2026-Mar",0.25,0.1,0.1],["Leadership SME","7. Commercial Umbrella","2026-Apr",0.2,0.1,0.1],["Leadership SME","7. Commercial Umbrella","2026-May",0.2,0.1,0.1],["Leadership SME","7. Commercial Umbrella","2026-Jun",0.2,0.1,0.1],["Leadership SME","8. Product Performance Remediation","2026-Apr",0.2,0.05,0.05],["Leadership SME","8. Product Performance Remediation","2026-May",0.2,0.05,0.05],["Leadership SME","8. Product Performance Remediation","2026-Jun",0.2,0.05,0.05],["Leadership SME","8. Product Performance Remediation","2026-Jul",0.5,0.05,0.05],["Operations Analyst","1. GW Insurance Suite Stabilization","2025-Sep",1.0,0.6375,0.8],["Operations Analyst","1. GW Insurance Suite Stabilization","2025-Oct",1.0,0.6375,0.8],["Operations Analyst","1. GW Insurance Suite Stabilization","2025-Nov",1.0,0.6375,0.8],["Operations Analyst","1. GW Insurance Suite Stabilization","2025-Dec",1.0,0.7286,0.8],["Operations Analyst","1. GW Insurance Suite Stabilization","2026-Jan",1.0,0.825,0.8],["Operations Analyst","1. GW Insurance Suite Stabilization","2026-Feb",1.0,0.9688,1.0],["Operations Analyst","1. GW Insurance Suite Stabilization","2026-Mar",1.0,0.9688,1.0],["Operations Analyst","1. GW Insurance Suite Stabilization","2026-Apr",1.0,0.9688,1.0],["Operations Analyst","1. GW Insurance Suite Stabilization","2026-May",1.0,0.9688,1.0],["Operations Analyst","1. GW Insurance Suite Stabilization","2026-Jun",1.0,0.9688,1.0],["Operations Analyst","1. GW Insurance Suite Stabilization","2026-Jul",1.0,1.0,1.0],["Operations Analyst","1. GW Insurance Suite Stabilization","2026-Aug",1.0,1.0,1.0],["Operations Analyst","1. GW Insurance Suite Stabilization","2026-Sep",1.0,1.0,1.0],["Operations Analyst","1. GW Insurance Suite Stabilization","2026-Oct",1.0,1.0,1.0],["Operations Analyst","1. GW Insurance Suite Stabilization","2026-Nov",1.0,1.0,1.0],["Operations Analyst","1. GW Insurance Suite Stabilization","2026-Dec",1.0,1.0,1.0],["Portfolio Analyst","1. Legacy Technology","2025-Oct",0.25,0.1,0.1],["Portfolio Analyst","1. Legacy Technology","2025-Nov",0.25,0.1,0.1],["Portfolio Analyst","1. Legacy Technology","2025-Dec",0.25,0.1,0.1],["Portfolio Analyst","1. Legacy Technology","2026-Jan",0.25,0.1,0.1],["Portfolio Analyst","1. Legacy Technology","2026-Feb",0.25,0.1,0.1],["Portfolio Analyst","1. Legacy Technology","2026-Mar",0.2,0.25,0.1],["Portfolio Analyst","1. Legacy Technology","2026-Apr",0.3333,0.25,0.1],["Portfolio Analyst","1. Legacy Technology","2026-May",0.3333,0.25,0.1],["Portfolio Analyst","1. Legacy Technology","2026-Jun",0.3333,0.25,0.1],["Portfolio Analyst","1. Legacy Technology","2026-Jul",0.3333,0.25,0.1],["Portfolio Analyst","1. Legacy Technology","2026-Aug",0.3333,0.25,0.1],["Portfolio Analyst","1. Legacy Technology","2026-Sep",0.3333,0.25,0.1],["Portfolio Analyst","3. OnDemand Migration","2025-Sep",1.3333,0.2,0.2],["Portfolio Analyst","3. OnDemand Migration","2025-Oct",1.25,0.2,0.2],["Portfolio Analyst","3. OnDemand Migration","2025-Nov",1.25,0.2,0.2],["Portfolio Analyst","3. OnDemand Migration","2025-Dec",1.25,0.2,0.2],["Portfolio Analyst","3. OnDemand Migration","2026-Jan",1.25,0.2,0.2],["Portfolio Analyst","3. OnDemand Migration","2026-Feb",1.25,0.2,0.2],["Portfolio Analyst","3. OnDemand Migration","2026-Mar",1.2,0.2,0.2],["Portfolio Analyst","4. Liberty Data Migration","2026-Feb",0.25,0.05,0.05],["Portfolio Analyst","4. Liberty Data Migration","2026-Mar",0.2,0.05,0.05],["Portfolio Analyst","5. Permit Routing","2025-Aug",0.5,0.15,0.15],["Portfolio Analyst","5. Permit Routing","2025-Sep",0.3333,0.15,0.15],["Portfolio Analyst","5. Permit Routing","2025-Oct",0.25,0.15,0.15],["Portfolio Analyst","5. Permit Routing","2025-Nov",0.25,0.15,0.15],["Portfolio Analyst","5. Permit Routing","2025-Dec",0.25,0.15,0.15],["Portfolio Analyst","5. Permit Routing","2026-Jan",0.25,0.15,0.15],["Portfolio Analyst","5. Permit Routing","2026-Feb",0.25,0.1,0.1],["Portfolio Analyst","5. Permit Routing","2026-Mar",0.2,0.1,0.1],["Portfolio Analyst","5. Permit Routing","2026-Apr",0.3333,0.1,0.1],["Portfolio Analyst","5. Permit Routing","2026-May",0.3333,0.1,0.1],["Portfolio Analyst","5. Permit Routing","2026-Jun",0.3333,0.1,0.1],["Portfolio Analyst","5. Permit Routing","2026-Jul",0.3333,0.1,0.1],["Portfolio Analyst","5. Permit Routing","2026-Aug",0.3333,0.1,0.1],["Portfolio Analyst","5. Permit Routing","2026-Sep",0.3333,0.1,0.1],["Portfolio Analyst","5. Permit Routing","2026-Oct",0.5,0.1,0.1],["Portfolio Analyst","6. International Registration Plan (IRP)","2025-Aug",0.5,0.15,0.15],["Portfolio Analyst","6. International Registration Plan (IRP)","2025-Sep",0.3333,0.15,0.15],["Portfolio Analyst","6. International Registration Plan (IRP)","2025-Oct",0.25,0.15,0.15],["Portfolio Analyst","6. International Registration Plan (IRP)","2025-Nov",0.25,0.15,0.2],["Portfolio Analyst","6. International Registration Plan (IRP)","2025-Dec",0.25,0.15,0.1],["Portfolio Analyst","6. International Registration Plan (IRP)","2026-Jan",0.25,0.15,0.0],["Portfolio Analyst","6. International Registration Plan (IRP)","2026-Mar",0.2,0.1,0.0],["Portfolio Analyst","6. International Registration Plan (IRP)","2026-Apr",0.3333,0.15,0.1],["Portfolio Analyst","6. International Registration Plan (IRP)","2026-May",0.3333,0.15,0.1],["Portfolio Analyst","6. International Registration Plan (IRP)","2026-Jun",0.3333,0.1,0.15],["Portfolio Analyst","6. International Registration Plan (IRP)","2026-Jul",0.3333,0.1,0.15],["Portfolio Analyst","6. International Registration Plan (IRP)","2026-Aug",0.3333,0.1,0.15],["Portfolio Analyst","6. International Registration Plan (IRP)","2026-Sep",0.3333,0.1,0.15],["Portfolio Analyst","6. International Registration Plan (IRP)","2026-Oct",0.5,0.1,0.15],["Portfolio Analyst","6. International Registration Plan (IRP)","2026-Nov",1.0,0.1,0.15],["Portfolio Analyst","6. International Registration Plan (IRP)","2026-Dec",1.0,0.1,0.15],["Principal Testing Director","6. RTDX","2025-Oct",1.0,0.25,0.25],["Principal Testing Director","6. RTDX","2025-Nov",1.0,0.25,0.25],["Principal Testing Director","6. RTDX","2025-Dec",1.0,0.25,0.25],["Principal Testing Director","6. RTDX","2026-Jan",1.0,0.25,0.25],["Product Owner","1. DRIVE","2025-Sep",5.3333,4.725,6.2],["Product Owner","1. DRIVE","2025-Oct",5.25,4.725,6.2],["Product Owner","1. DRIVE","2025-Nov",5.25,4.725,6.2],["Product Owner","1. DRIVE","2025-Dec",5.3333,4.55,6.7],["Product Owner","1. DRIVE","2026-Jan",6.0,5.45,6.65],["Product Owner","1. DRIVE","2026-Feb",6.4167,7.2,7.4],["Product Owner","1. DRIVE","2026-Mar",5.3333,6.55,7.45],["Product Owner","1. DRIVE","2026-Apr",4.3333,5.6,5.8],["Product Owner","1. DRIVE","2026-May",2.3333,3.6,3.8],["Product Owner","1. DRIVE","2026-Jun",2.0,2.8,2.8],["Product Owner","1. DRIVE","2026-Jul",2.1667,2.8,2.8],["Product Owner","1. DRIVE","2026-Aug",2.1667,2.8,2.8],["Product Owner","1. DRIVE","2026-Sep",2.1667,2.8,2.8],["Product Owner","1. GW Insurance Suite Stabilization","2025-Sep",4.0,4.2,4.2],["Product Owner","1. GW Insurance Suite Stabilization","2025-Oct",3.9167,4.2,4.2],["Product Owner","1. GW Insurance Suite Stabilization","2025-Nov",3.75,4.2,4.2],["Product Owner","1. GW Insurance Suite Stabilization","2025-Dec",3.8333,4.2,4.2],["Product Owner","1. GW Insurance Suite Stabilization","2026-Jan",3.75,5.35,5.15],["Product Owner","1. GW Insurance Suite Stabilization","2026-Feb",2.6667,4.05,4.05],["Product Owner","1. GW Insurance Suite Stabilization","2026-Mar",2.3667,4.3,3.5],["Product Owner","1. GW Insurance Suite Stabilization","2026-Apr",2.8667,5.35,5.0],["Product Owner","1. GW Insurance Suite Stabilization","2026-May",3.3667,5.45,5.1],["Product Owner","1. GW Insurance Suite Stabilization","2026-Jun",3.6667,5.7,5.45],["Product Owner","1. GW Insurance Suite Stabilization","2026-Jul",3.1167,5.55,5.4],["Product Owner","1. GW Insurance Suite Stabilization","2026-Aug",3.25,5.9,5.85],["Product Owner","1. GW Insurance Suite Stabilization","2026-Sep",3.5,6.1,6.05],["Product Owner","1. GW Insurance Suite Stabilization","2026-Oct",3.5833,6.9,6.5],["Product Owner","1. GW Insurance Suite Stabilization","2026-Nov",3.75,6.9,6.6],["Product Owner","1. GW Insurance Suite Stabilization","2026-Dec",4.5,6.9,6.9],["Product Owner","1. Ontario Auto Reform","2025-Jul",2.0,0.5,0.5],["Product Owner","1. Ontario Auto Reform","2025-Aug",3.0,0.9,0.75],["Product Owner","1. Ontario Auto Reform","2025-Sep",1.1667,0.75,0.75],["Product Owner","1. Ontario Auto Reform","2025-Oct",1.1667,0.75,0.75],["Product Owner","1. Ontario Auto Reform","2025-Nov",1.1667,0.75,0.75],["Product Owner","1. Ontario Auto Reform","2025-Dec",1.1667,0.75,0.75],["Product Owner","1. Ontario Auto Reform","2026-Jan",1.0,0.75,0.75],["Product Owner","1. Ontario Auto Reform","2026-Feb",0.75,0.75,0.75],["Product Owner","1. Ontario Auto Reform","2026-Mar",0.5333,0.75,0.75],["Product Owner","1. Ontario Auto Reform","2026-Apr",0.5333,0.75,0.75],["Product Owner","1. Ontario Auto Reform","2026-May",0.5333,0.75,0.75],["Product Owner","1. Ontario Auto Reform","2026-Jun",0.5833,0.75,0.75],["Product Owner","2. New Admin Fees","2026-Mar",1.5,0.65,0.65],["Product Owner","2. New Admin Fees","2026-Apr",1.5833,0.35,0.35],["Product Owner","2. New Admin Fees","2026-May",1.5833,0.35,0.35],["Product Owner","2. New Admin Fees","2026-Jun",1.4167,0.25,0.25],["Product Owner","2. New Admin Fees","2026-Jul",1.2833,0.2,0.2],["Product Owner","2. New Admin Fees","2026-Aug",1.0833,0.15,0.15],["Product Owner","2. New Admin Fees","2026-Sep",1.1667,0.15,0.15],["Product Owner","2. New Admin Fees","2026-Oct",1.75,0.25,0.25],["Product Owner","2. New Admin Fees","2026-Nov",1.5833,0.15,0.15],["Product Owner","3. Deductible","2026-Mar",1.1167,0.5,0.75],["Product Owner","3. Deductible","2026-Apr",1.1167,0.25,0.25],["Product Owner","3. Deductible","2026-May",1.1167,0.25,0.25],["Product Owner","3. Deductible","2026-Jun",0.9167,0.2,0.15],["Product Owner","3. Deductible","2026-Jul",0.7833,0.15,0.1],["Product Owner","3. Deductible","2026-Aug",0.6667,0.1,0.05],["Product Owner","3. Deductible","2026-Sep",0.6667,0.1,0.05],["Product Owner","3. Deductible","2026-Oct",1.5833,0.3,0.3],["Product Owner","3. Deductible","2026-Nov",0.9167,0.2,0.15],["Product Owner","4. FRISS Claims Screening (Fraud)","2025-Sep",0.6667,0.1,0.2],["Product Owner","4. FRISS Claims Screening (Fraud)","2025-Oct",0.6667,0.1,0.2],["Product Owner","4. FRISS Claims Screening (Fraud)","2025-Nov",0.6667,0.1,0.2],["Product Owner","4. FRISS Claims Screening (Fraud)","2025-Dec",0.6667,0.1,0.2],["Product Owner","4. FRISS Claims Screening (Fraud)","2026-Jan",0.6667,0.2,0.2],["Product Owner","4. FRISS Claims Screening (Fraud)","2026-Feb",0.5,0.2,0.2],["Product Owner","4. FRISS Claims Screening (Fraud)","2026-Mar",0.3667,0.2,0.2],["Product Owner","4. FRISS Claims Screening (Fraud)","2026-Apr",0.3667,0.2,0.2],["Product Owner","4. FRISS Claims Screening (Fraud)","2026-May",0.3667,0.2,0.2],["Product Owner","4. FRISS Claims Screening (Fraud)","2026-Jun",0.4167,0.2,0.2],["Product Owner","4. FRISS Claims Screening (Fraud)","2026-Jul",0.5333,0.2,0.2],["Product Owner","4. FRISS Claims Screening (Fraud)","2026-Aug",0.5833,0.2,0.2],["Product Owner","5. Commercial Property Quote Integration with ARS","2025-Nov",0.3333,0.15,0.15],["Product Owner","5. Commercial Property Quote Integration with ARS","2025-Dec",0.3333,0.15,0.15],["Product Owner","5. Commercial Property Quote Integration with ARS","2026-Jan",0.25,0.1,0.1],["Product Owner","5. Commercial Property Quote Integration with ARS","2026-Feb",0.25,0.1,0.1],["Product Owner","5. Commercial Property Quote Integration with ARS","2026-Mar",0.25,0.1,0.1],["Product Owner","5. Commercial Property Quote Integration with ARS","2026-Apr",0.25,0.1,0.1],["Product Owner","5. Commercial Property Quote Integration with ARS","2026-May",0.25,0.1,0.1],["Product Owner","5. Commercial Property Quote Integration with ARS","2026-Jun",0.3333,0.1,0.1],["Product Owner","5. Permit Routing","2025-Aug",1.0,0.3,0.3],["Product Owner","5. Permit Routing","2025-Sep",0.5,0.25,0.25],["Product Owner","5. Permit Routing","2025-Oct",0.75,0.35,0.35],["Product Owner","5. Permit Routing","2025-Nov",0.75,0.35,0.35],["Product Owner","5. Permit Routing","2025-Dec",0.5,0.3,0.3],["Product Owner","5. Permit Routing","2026-Jan",0.5,0.3,0.3],["Product Owner","5. Permit Routing","2026-Feb",0.8333,0.3,0.4],["Product Owner","5. Permit Routing","2026-Mar",0.75,0.3,0.4],["Product Owner","5. Permit Routing","2026-Apr",1.5,0.3,0.4],["Product Owner","5. Permit Routing","2026-May",1.0,0.3,0.3],["Product Owner","5. Permit Routing","2026-Jun",1.0,0.3,0.3],["Product Owner","5. Permit Routing","2026-Jul",1.0,0.3,0.3],["Product Owner","5. Permit Routing","2026-Aug",1.0,0.3,0.3],["Product Owner","5. Permit Routing","2026-Sep",1.0,0.3,0.3],["Product Owner","5. Permit Routing","2026-Oct",1.0,0.3,0.3],["Product Owner","6. International Registration Plan (IRP)","2025-Aug",1.0,0.2,0.15],["Product Owner","6. International Registration Plan (IRP)","2025-Sep",0.5,0.2,0.15],["Product Owner","6. International Registration Plan (IRP)","2025-Oct",0.5,0.2,0.25],["Product Owner","6. International Registration Plan (IRP)","2025-Nov",0.5,0.2,0.25],["Product Owner","6. International Registration Plan (IRP)","2025-Dec",0.5,0.2,0.25],["Product Owner","6. International Registration Plan (IRP)","2026-Jan",0.5,0.2,0.1],["Product Owner","6. International Registration Plan (IRP)","2026-Feb",0.5,0.2,0.2],["Product Owner","6. International Registration Plan (IRP)","2026-Mar",0.3333,0.2,0.2],["Product Owner","6. International Registration Plan (IRP)","2026-Apr",0.3333,0.2,0.2],["Product Owner","6. International Registration Plan (IRP)","2026-May",0.3333,0.2,0.2],["Product Owner","6. International Registration Plan (IRP)","2026-Jun",0.5,0.2,0.2],["Product Owner","6. International Registration Plan (IRP)","2026-Jul",0.5,0.2,0.2],["Product Owner","6. International Registration Plan (IRP)","2026-Aug",0.5,0.2,0.2],["Product Owner","6. International Registration Plan (IRP)","2026-Sep",0.5,0.2,0.2],["Product Owner","6. International Registration Plan (IRP)","2026-Oct",0.5,0.2,0.2],["Product Owner","6. International Registration Plan (IRP)","2026-Nov",1.0,0.2,0.2],["Product Owner","6. International Registration Plan (IRP)","2026-Dec",1.0,0.2,0.2],["Product Owner","6. International Registration Plan (IRP)","2027-Jan",1.0,0.2,0.2],["Product Owner","6. International Registration Plan (IRP)","2027-Feb",1.0,0.2,0.2],["Product Owner","6. RTDX","2025-Jun",2.0,0.1,0.35],["Product Owner","6. RTDX","2025-Jul",2.0,0.1,0.35],["Product Owner","6. RTDX","2025-Aug",2.0,0.1,0.35],["Product Owner","6. RTDX","2025-Sep",1.3333,0.1,0.35],["Product Owner","6. RTDX","2025-Oct",1.25,0.1,0.35],["Product Owner","6. RTDX","2025-Nov",1.25,0.1,0.35],["Product Owner","6. RTDX","2025-Dec",1.3333,0.1,0.35],["Product Owner","6. RTDX","2026-Jan",1.0,0.35,0.35],["Product Owner","6. RTDX","2026-Feb",0.6667,0.5,0.5],["Product Owner","6. RTDX","2026-Mar",0.5833,0.2,0.2],["Product Owner","7. Commercial Umbrella","2025-Jul",1.0,0.1,0.1],["Product Owner","7. Commercial Umbrella","2025-Aug",1.0,0.1,0.1],["Product Owner","7. Commercial Umbrella","2025-Sep",0.5,0.1,0.1],["Product Owner","7. Commercial Umbrella","2025-Oct",0.5,0.1,0.1],["Product Owner","7. Commercial Umbrella","2025-Nov",0.3333,0.1,0.1],["Product Owner","7. Commercial Umbrella","2025-Dec",0.3333,0.25,0.25],["Product Owner","7. Commercial Umbrella","2026-Jan",0.25,0.25,0.25],["Product Owner","7. Commercial Umbrella","2026-Feb",0.25,0.25,0.25],["Product Owner","7. Commercial Umbrella","2026-Mar",0.25,0.25,0.25],["Product Owner","7. Commercial Umbrella","2026-Apr",0.25,0.25,0.25],["Product Owner","7. Commercial Umbrella","2026-May",0.25,0.25,0.25],["Product Owner","8. Product Performance Remediation","2026-Jan",1.0833,1.5,0.55],["Product Owner","8. Product Performance Remediation","2026-Feb",2.1667,1.1,1.1],["Product Owner","8. Product Performance Remediation","2026-Mar",1.6167,1.1,1.0],["Product Owner","8. Product Performance Remediation","2026-Apr",1.8667,1.2,1.1],["Product Owner","8. Product Performance Remediation","2026-May",1.8667,1.2,1.1],["Product Owner","8. Product Performance Remediation","2026-Jun",2.1667,1.2,1.2],["Product Owner","8. Product Performance Remediation","2026-Jul",2.6167,1.2,1.2],["Product Owner","8. Product Performance Remediation","2026-Aug",2.75,1.1,1.1],["Product Owner","8. Product Performance Remediation","2026-Sep",3.0,1.1,1.1],["Product Owner","8. Product Performance Remediation","2026-Oct",2.5833,1.1,1.1],["Product Owner","8. Product Performance Remediation","2026-Nov",2.75,1.1,1.1],["Product Owner","8. Product Performance Remediation","2026-Dec",3.5,1.1,1.1],["Product Owner","8. Product Performance Remediation","2027-Jan",7.0,1.1,1.1],["Product Owner","8. Product Performance Remediation","2027-Feb",7.0,1.1,1.1],["Product Owner","8. Product Performance Remediation","2027-Mar",7.0,1.0,1.1],["Product Owner","8. Product Performance Remediation","2027-Apr",7.0,1.0,1.1],["Product Owner","8. Product Performance Remediation","2027-May",7.0,1.0,1.1],["Product Owner","8. Product Performance Remediation","2027-Jun",7.0,1.0,1.1],["Senior Data Engineer","5. Permit Routing","2025-Oct",0.5,0.2,0.2],["Senior Data Engineer","5. Permit Routing","2025-Nov",0.5,0.2,0.2],["Senior Data Engineer","5. Permit Routing","2025-Dec",0.5,0.2,0.2],["Senior Data Engineer","5. Permit Routing","2026-Jan",0.5,0.2,0.2],["Senior Data Engineer","5. Permit Routing","2026-Feb",1.0,0.2,0.2],["Senior Data Engineer","5. Permit Routing","2026-Mar",0.5,0.2,0.2],["Senior Data Engineer","6. International Registration Plan (IRP)","2025-Sep",1.0,0.1,0.1],["Senior Data Engineer","6. International Registration Plan (IRP)","2025-Oct",0.5,0.1,0.1],["Senior Data Engineer","6. International Registration Plan (IRP)","2025-Nov",0.5,0.1,0.15],["Senior Data Engineer","6. International Registration Plan (IRP)","2025-Dec",0.5,0.1,0.15],["Senior Data Engineer","6. International Registration Plan (IRP)","2026-Jan",0.5,0.15,0.0],["Senior Data Engineer","6. International Registration Plan (IRP)","2026-Mar",0.5,0.15,0.1],["Senior Data Engineer","6. International Registration Plan (IRP)","2026-Apr",1.0,0.15,0.15],["Senior Data Engineer","6. International Registration Plan (IRP)","2026-May",1.0,0.15,0.15],["Senior Data Engineer","6. International Registration Plan (IRP)","2026-Jun",1.0,0.15,0.15],["Senior Data Engineer","6. International Registration Plan (IRP)","2026-Jul",1.0,0.15,0.15],["Senior Data Engineer","6. International Registration Plan (IRP)","2026-Aug",1.0,0.15,0.15],["Senior Data Engineer","6. International Registration Plan (IRP)","2026-Sep",1.0,0.15,0.15],["Senior Data Engineer","6. International Registration Plan (IRP)","2026-Oct",1.0,0.15,0.15],["Senior Data Engineer","6. International Registration Plan (IRP)","2026-Nov",1.0,0.15,0.15],["Senior Data Engineer","6. International Registration Plan (IRP)","2026-Dec",1.0,0.15,0.15],["Senior Desktop Administrator","2. PCI Compliance","2025-Sep",1.0,0.1,0.1],["Senior Desktop Administrator","2. PCI Compliance","2025-Oct",1.0,0.1,0.1],["Senior Desktop Administrator","2. PCI Compliance","2025-Nov",1.0,0.1,0.1],["Senior Desktop Administrator","2. PCI Compliance","2025-Dec",1.0,0.1,0.1],["Senior Desktop Administrator","2. PCI Compliance","2026-Jan",1.0,0.1,0.1],["Senior Desktop Administrator","2. PCI Compliance","2026-Feb",1.0,0.1,0.1],["Senior Desktop Administrator","2. PCI Compliance","2026-Mar",1.0,0.1,0.1],["Senior Developer","1. DRIVE","2025-Sep",9.0,9.0,9.0],["Senior Developer","1. DRIVE","2025-Oct",9.0,9.0,9.0],["Senior Developer","1. DRIVE","2025-Nov",9.0,9.0,9.0],["Senior Developer","1. DRIVE","2025-Dec",9.0,9.0,9.0],["Senior Developer","1. DRIVE","2026-Jan",8.0,7.9,7.9],["Senior Developer","1. DRIVE","2026-Feb",8.0,7.8,7.8],["Senior Developer","1. DRIVE","2026-Mar",7.3333,7.8,7.3],["Senior Developer","1. DRIVE","2026-Apr",5.3333,5.8,5.6],["Senior Developer","1. DRIVE","2026-May",4.3333,4.8,4.7],["Senior Developer","1. DRIVE","2026-Jun",3.3333,4.0,3.9],["Senior Developer","1. DRIVE","2026-Jul",3.3333,4.0,3.9],["Senior Developer","1. DRIVE","2026-Aug",3.3333,4.0,3.9],["Senior Developer","1. DRIVE","2026-Sep",3.3333,4.0,3.9],["Senior Developer","1. GW Insurance Suite Stabilization","2025-Sep",4.0,0.64,2.7],["Senior Developer","1. GW Insurance Suite Stabilization","2025-Oct",3.5,0.64,2.7],["Senior Developer","1. GW Insurance Suite Stabilization","2025-Nov",3.5,0.64,2.7],["Senior Developer","1. GW Insurance Suite Stabilization","2025-Dec",3.5,0.64,2.7],["Senior Developer","1. GW Insurance Suite Stabilization","2026-Jan",3.0,3.12,2.9],["Senior Developer","1. GW Insurance Suite Stabilization","2026-Feb",3.0,3.24,3.05],["Senior Developer","1. GW Insurance Suite Stabilization","2026-Mar",2.3333,3.44,3.05],["Senior Developer","1. GW Insurance Suite Stabilization","2026-Apr",1.5,3.0333,1.75],["Senior Developer","1. GW Insurance Suite Stabilization","2026-May",1.8333,3.525,2.3],["Senior Developer","1. GW Insurance Suite Stabilization","2026-Jun",2.5,3.76,3.55],["Senior Developer","1. GW Insurance Suite Stabilization","2026-Jul",3.5,3.92,3.9],["Senior Developer","1. GW Insurance Suite Stabilization","2026-Aug",3.5,3.92,3.9],["Senior Developer","1. GW Insurance Suite Stabilization","2026-Sep",3.5,4.0,3.75],["Senior Developer","1. GW Insurance Suite Stabilization","2026-Oct",2.8333,4.0,3.45],["Senior Developer","1. GW Insurance Suite Stabilization","2026-Nov",3.0,4.0,3.7],["Senior Developer","1. GW Insurance Suite Stabilization","2026-Dec",4.0,4.0,4.0],["Senior Developer","1. Ontario Auto Reform","2026-Jan",0.5,0.75,0.75],["Senior Developer","1. Ontario Auto Reform","2026-Feb",0.5,0.75,0.75],["Senior Developer","1. Ontario Auto Reform","2026-Mar",0.5,0.5,0.5],["Senior Developer","1. Ontario Auto Reform","2026-Apr",0.5,0.25,0.25],["Senior Developer","1. Ontario Auto Reform","2026-May",0.5,0.1,0.1],["Senior Developer","1. Ontario Auto Reform","2026-Jun",0.5,0.1,0.1],["Senior Developer","2. New Admin Fees","2026-Mar",0.6667,0.35,0.35],["Senior Developer","2. New Admin Fees","2026-Apr",0.8333,1.1,1.1],["Senior Developer","2. New Admin Fees","2026-May",0.6667,0.15,0.15],["Senior Developer","2. New Admin Fees","2026-Jun",0.3333,0.05,0.05],["Senior Developer","2. New Admin Fees","2026-Jul",0.3333,0.05,0.05],["Senior Developer","2. New Admin Fees","2026-Aug",0.3333,0.05,0.05],["Senior Developer","2. New Admin Fees","2026-Sep",0.3333,0.05,0.05],["Senior Developer","2. New Admin Fees","2026-Oct",0.8333,0.25,0.25],["Senior Developer","2. New Admin Fees","2026-Nov",1.0,0.25,0.25],["Senior Developer","3. Deductible","2026-Mar",0.6667,0.5,0.5],["Senior Developer","3. Deductible","2026-Apr",1.3333,1.6,1.6],["Senior Developer","3. Deductible","2026-May",1.1667,1.55,1.55],["Senior Developer","3. Deductible","2026-Jun",0.8333,0.3,0.3],["Senior Developer","3. Deductible","2026-Jul",0.3333,0.05,0.05],["Senior Developer","3. Deductible","2026-Aug",0.3333,0.05,0.05],["Senior Developer","3. Deductible","2026-Sep",0.8333,0.3,0.3],["Senior Developer","3. Deductible","2026-Oct",1.3333,0.4,0.4],["Senior Developer","3. Deductible","2026-Nov",1.0,0.15,0.15],["Senior Developer","4. FRISS Claims Screening (Fraud)","2025-Oct",0.5,0.1,0.1],["Senior Developer","4. FRISS Claims Screening (Fraud)","2025-Nov",0.5,0.1,0.1],["Senior Developer","4. FRISS Claims Screening (Fraud)","2025-Dec",0.5,0.1,0.1],["Senior Developer","4. FRISS Claims Screening (Fraud)","2026-Jan",0.5,0.1,0.1],["Senior Developer","4. FRISS Claims Screening (Fraud)","2026-Feb",0.5,0.1,0.1],["Senior Developer","4. FRISS Claims Screening (Fraud)","2026-Mar",0.5,0.1,0.1],["Senior Developer","4. FRISS Claims Screening (Fraud)","2026-Apr",0.5,0.1,0.1],["Senior Developer","4. FRISS Claims Screening (Fraud)","2026-May",0.5,0.1,0.1],["Senior Developer","4. FRISS Claims Screening (Fraud)","2026-Jun",0.5,0.1,0.1],["Senior Developer","4. FRISS Claims Screening (Fraud)","2026-Jul",0.5,0.1,0.1],["Senior Developer","4. FRISS Claims Screening (Fraud)","2026-Aug",0.5,0.1,0.1],["Senior Identity Analyst","1. DRIVE","2025-Sep",1.0,1.0,1.0],["Senior Identity Analyst","1. DRIVE","2025-Oct",1.0,1.0,1.0],["Senior Identity Analyst","1. DRIVE","2025-Nov",1.0,1.0,1.0],["Senior Identity Analyst","1. DRIVE","2025-Dec",1.0,1.0,1.0],["Senior Network Administrator","2. PCI Compliance","2026-Jan",1.0,0.25,0.25],["Senior Network Administrator","2. PCI Compliance","2026-Feb",1.0,0.25,0.25],["Senior Network Administrator","2. PCI Compliance","2026-Mar",1.0,0.25,0.25],["Senior System Admin","2. PCI Compliance","2026-Jan",1.0,0.1,0.1],["Senior System Admin","2. PCI Compliance","2026-Feb",1.0,0.1,0.1],["Senior System Admin","2. PCI Compliance","2026-Mar",1.0,0.1,0.1],["Service Desk Administrator","1. GW Insurance Suite Stabilization","2025-Sep",1.0,0.6375,0.6],["Service Desk Administrator","1. GW Insurance Suite Stabilization","2025-Oct",1.0,0.6375,0.6],["Service Desk Administrator","1. GW Insurance Suite Stabilization","2025-Nov",1.0,0.6375,0.6],["Service Desk Administrator","1. GW Insurance Suite Stabilization","2025-Dec",1.0,0.7286,0.6],["Service Desk Administrator","1. GW Insurance Suite Stabilization","2026-Jan",1.0,0.825,0.6],["Service Desk Administrator","1. GW Insurance Suite Stabilization","2026-Feb",1.0,0.9688,1.0],["Service Desk Administrator","1. GW Insurance Suite Stabilization","2026-Mar",1.0,0.9688,1.0],["Service Desk Administrator","1. GW Insurance Suite Stabilization","2026-Apr",1.0,0.9688,1.0],["Service Desk Administrator","1. GW Insurance Suite Stabilization","2026-May",1.0,0.9688,1.0],["Service Desk Administrator","1. GW Insurance Suite Stabilization","2026-Jun",1.0,0.9688,1.0],["Service Desk Administrator","1. GW Insurance Suite Stabilization","2026-Jul",1.0,1.0,1.0],["Service Desk Administrator","1. GW Insurance Suite Stabilization","2026-Aug",1.0,1.0,1.0],["Service Desk Administrator","1. GW Insurance Suite Stabilization","2026-Sep",1.0,1.0,1.0],["Service Desk Administrator","1. GW Insurance Suite Stabilization","2026-Oct",1.0,1.0,1.0],["Service Desk Administrator","1. GW Insurance Suite Stabilization","2026-Nov",1.0,1.0,1.0],["Service Desk Administrator","1. GW Insurance Suite Stabilization","2026-Dec",1.0,1.0,1.0],["Sr Cyber Security Analyst","2. PCI Compliance","2025-Jun",1.0,0.1,0.1],["Sr Cyber Security Analyst","2. PCI Compliance","2025-Jul",1.0,0.1,0.1],["Sr Cyber Security Analyst","2. PCI Compliance","2025-Aug",1.0,0.1,0.1],["Sr Cyber Security Analyst","2. PCI Compliance","2025-Sep",1.0,0.1,0.1],["Sr Cyber Security Analyst","2. PCI Compliance","2025-Oct",1.0,0.1,0.1],["Sr Cyber Security Analyst","2. PCI Compliance","2025-Nov",1.0,0.1,0.1],["Sr Cyber Security Analyst","2. PCI Compliance","2025-Dec",1.0,0.1,0.1],["Sr Cyber Security Analyst","2. PCI Compliance","2026-Jan",1.0,0.1,0.1],["Sr Cyber Security Analyst","2. PCI Compliance","2026-Feb",1.0,0.1,0.1],["Sr Cyber Security Analyst","2. PCI Compliance","2026-Mar",1.0,0.1,0.1],["Sr Data Engineer","5. Permit Routing","2025-Oct",0.5,0.2,0.2],["Sr Data Engineer","5. Permit Routing","2025-Nov",0.5,0.2,0.2],["Sr Data Engineer","5. Permit Routing","2025-Dec",0.5,0.2,0.2],["Sr Data Engineer","5. Permit Routing","2026-Jan",0.5,0.2,0.2],["Sr Data Engineer","5. Permit Routing","2026-Feb",1.0,0.2,0.2],["Sr Data Engineer","5. Permit Routing","2026-Mar",0.5,0.2,0.2],["Sr Data Engineer","6. International Registration Plan (IRP)","2025-Sep",1.0,0.1,0.1],["Sr Data Engineer","6. International Registration Plan (IRP)","2025-Oct",0.5,0.1,0.1],["Sr Data Engineer","6. International Registration Plan (IRP)","2025-Nov",0.5,0.1,0.1],["Sr Data Engineer","6. International Registration Plan (IRP)","2025-Dec",0.5,0.1,0.1],["Sr Data Engineer","6. International Registration Plan (IRP)","2026-Jan",0.5,0.1,0.1],["Sr Data Engineer","6. International Registration Plan (IRP)","2026-Mar",0.5,0.1,0.1],["Sr Data Engineer","6. International Registration Plan (IRP)","2026-Apr",1.0,0.1,0.1],["Sr Data Engineer","6. International Registration Plan (IRP)","2026-May",1.0,0.1,0.1],["Sr Data Engineer","6. International Registration Plan (IRP)","2026-Jun",1.0,0.1,0.1],["Sr Data Engineer","6. International Registration Plan (IRP)","2026-Jul",1.0,0.1,0.1],["Sr Data Engineer","6. International Registration Plan (IRP)","2026-Aug",1.0,0.1,0.1],["Sr Data Engineer","6. International Registration Plan (IRP)","2026-Sep",1.0,0.1,0.1],["Sr Data Engineer","6. International Registration Plan (IRP)","2026-Oct",1.0,0.1,0.1],["Sr Data Engineer","6. International Registration Plan (IRP)","2026-Nov",1.0,0.1,0.1],["Sr Data Engineer","6. International Registration Plan (IRP)","2026-Dec",1.0,0.1,0.1],["System Administrator","1. Legacy Technology","2025-Oct",3.0,0.75,0.75],["System Administrator","1. Legacy Technology","2025-Nov",3.0,0.75,0.75],["System Administrator","1. Legacy Technology","2025-Dec",3.0,0.75,0.75],["System Administrator","1. Legacy Technology","2026-Jan",3.0,0.75,0.75],["System Administrator","1. Legacy Technology","2026-Feb",4.0,1.0,1.0],["System Administrator","1. Legacy Technology","2026-Mar",4.0,1.0,1.0],["System Administrator","1. Legacy Technology","2026-Apr",4.0,0.75,0.75],["System Administrator","1. Legacy Technology","2026-May",4.0,0.75,0.75],["System Administrator","1. Legacy Technology","2026-Jun",4.0,0.75,0.75],["System Administrator","1. Legacy Technology","2026-Jul",4.0,0.75,0.75],["System Administrator","1. Legacy Technology","2026-Aug",4.0,0.75,0.75],["System Administrator","1. Legacy Technology","2026-Sep",4.0,0.75,0.75],["Technology Architect","1. Legacy Technology","2025-Sep",3.25,0.5,2.75],["Technology Architect","1. Legacy Technology","2025-Oct",3.25,2.75,2.75],["Technology Architect","1. Legacy Technology","2025-Nov",3.25,2.75,2.75],["Technology Architect","1. Legacy Technology","2025-Dec",3.3333,2.75,2.75],["Technology Architect","1. Legacy Technology","2026-Jan",3.3333,1.75,1.75],["Technology Architect","1. Legacy Technology","2026-Feb",2.1667,1.75,1.75],["Technology Architect","1. Legacy Technology","2026-Mar",2.1667,1.75,1.75],["Technology Architect","1. Legacy Technology","2026-Apr",2.8333,1.75,1.65],["Technology Architect","1. Legacy Technology","2026-May",3.5,1.75,1.65],["Technology Architect","1. Legacy Technology","2026-Jun",3.5,1.75,1.65],["Technology Architect","1. Legacy Technology","2026-Jul",3.5,1.75,1.65],["Technology Architect","1. Legacy Technology","2026-Aug",4.0,1.75,1.65],["Technology Architect","1. Legacy Technology","2026-Sep",4.0,1.75,1.65],["Technology Architect","2. PCI Compliance","2025-Jun",1.0,0.25,0.25],["Technology Architect","2. PCI Compliance","2025-Jul",1.0,0.25,0.25],["Technology Architect","2. PCI Compliance","2025-Aug",0.3333,0.25,0.25],["Technology Architect","2. PCI Compliance","2025-Sep",0.25,0.25,0.25],["Technology Architect","2. PCI Compliance","2025-Oct",0.25,0.25,0.25],["Technology Architect","2. PCI Compliance","2025-Nov",0.25,0.25,0.25],["Technology Architect","2. PCI Compliance","2025-Dec",0.3333,0.25,0.25],["Technology Architect","2. PCI Compliance","2026-Jan",0.3333,0.1,0.1],["Technology Architect","2. PCI Compliance","2026-Feb",0.3333,0.1,0.1],["Technology Architect","2. PCI Compliance","2026-Mar",0.3333,0.1,0.1],["Technology Architect","2. SK Auto Claims Co-Existence Phase 1","2026-Feb",0.3333,0.2,0.2],["Technology Architect","2. SK Auto Claims Co-Existence Phase 1","2026-Mar",0.3333,0.15,0.2],["Technology Architect","2. SK Auto Claims Co-Existence Phase 1","2026-Apr",0.3333,0.15,0.2],["Technology Architect","2. SK Auto Claims Co-Existence Phase 1","2026-May",0.5,0.15,0.1],["Technology Architect","2. SK Auto Claims Co-Existence Phase 1","2026-Jun",0.5,0.05,0.1],["Technology Architect","2. SK Auto Claims Co-Existence Phase 1","2026-Jul",0.5,0.1,0.1],["Technology Architect","3. OnDemand Migration","2025-Aug",0.3333,0.4,0.4],["Technology Architect","3. OnDemand Migration","2025-Sep",0.25,0.4,0.4],["Technology Architect","3. OnDemand Migration","2025-Oct",0.25,0.4,0.4],["Technology Architect","3. OnDemand Migration","2025-Nov",0.25,0.25,0.25],["Technology Architect","3. OnDemand Migration","2025-Dec",0.3333,0.25,0.25],["Technology Architect","3. OnDemand Migration","2026-Jan",0.3333,0.2,0.2],["Technology Architect","3. OnDemand Migration","2026-Feb",0.3333,0.1,0.1],["Technology Architect","3. OnDemand Migration","2026-Mar",0.3333,0.1,0.1],["Technology Architect","4. Liberty Data Migration","2026-Feb",0.5,0.2,0.2],["Technology Architect","4. Liberty Data Migration","2026-Mar",0.5,0.2,0.2],["Technology Architect","4. Liberty Data Migration","2026-Apr",0.5,0.1,0.1],["Technology Architect","5. Data Center Rationalization","2026-Feb",0.3333,0.25,0.25],["Technology Architect","5. Data Center Rationalization","2026-Mar",0.3333,0.25,0.25],["Technology Architect","5. Data Center Rationalization","2026-Apr",0.3333,0.25,0.25],["Technology Architect","6. International Registration Plan (IRP)","2025-Aug",0.3333,0.15,0.15],["Technology Architect","6. International Registration Plan (IRP)","2025-Sep",0.25,0.15,0.15],["Technology Architect","6. International Registration Plan (IRP)","2025-Oct",0.25,0.15,0.15],["Technology Architect","6. International Registration Plan (IRP)","2025-Nov",0.25,0.15,0.15]];
+const DATA = RAW.map(r => ({r:r[0],i:r[1],m:r[2],c:r[3],d:r[4],a:r[5]}));
+
+// Additional capacity injection
+const EXTRA_CAP = [
+  {r:"Senior Project Manager",c:3},
+  {r:"Application Architect",c:2},
+  {r:"Business Analyst",c:2},
+  {r:"Senior Developer",c:1},
+  {r:"Intermediate Developer",c:1},
+];
+const MM = {Jan:0,Feb:1,Mar:2,Apr:3,May:4,Jun:5,Jul:6,Aug:7,Sep:8,Oct:9,Nov:10,Dec:11};
+const msk = m => {const [y,mon]=m.split("-");return parseInt(y)*100+MM[mon];};
+const ALL_MONTHS = [...new Set(DATA.map(d=>d.m))].sort((a,b)=>msk(a)-msk(b));
+// Inject extra capacity as additional headroom for every month
+EXTRA_CAP.forEach(ec => {
+  ALL_MONTHS.forEach(m => {
+    DATA.push({r:ec.r, i:"_Additional Capacity", m:m, c:ec.c, d:0, a:0});
+  });
+});
+const roleDem = {};
+DATA.forEach(d=>{roleDem[d.r]=(roleDem[d.r]||0)+d.d;});
+const ALL_ROLES = [...new Set(DATA.map(d=>d.r))].filter(r=>roleDem[r]>0 || EXTRA_CAP.some(ec=>ec.r===r)).sort((a,b)=>(roleDem[b]||0)-(roleDem[a]||0));
+const ALL_INITS = [...new Set(DATA.map(d=>d.i))].sort();
+const DEF_ROLES = ["Application Architect","Business Analyst","Business Relationship Manager","Developer","Intermediate Developer","Product Owner","Senior Developer","Technology Architect"];
+const DETAIL_ROLES = ["Developer","Intermediate Developer","Senior Developer"];
+
+const gc = p => p>=100?{bg:"#f87171",bd:"#dc2626"}:p>=90?{bg:"#fca5a5",bd:"#ef4444"}:p>=80?{bg:"#fcd34d",bd:"#f59e0b"}:p>=70?{bg:"#fde68a",bd:"#eab308"}:p>=50?{bg:"#86efac",bd:"#22c55e"}:{bg:"#6ee7b7",bd:"#10b981"};
+const dc = p => p>=100?"#dc2626":p>=90?"#ef4444":p>=80?"#f59e0b":"#22c55e";
+
+const Dot = ({p}) => <span style={{display:"inline-block",width:8,height:8,borderRadius:"50%",background:dc(p),marginRight:8,flexShrink:0,animation:p>=90?"pulse 2s ease-in-out infinite":"none",boxShadow:p>=90?`0 0 8px ${dc(p)}88`:"none"}} />;
+
+const Cell = ({m,sub,label,capLabel}) => {
+  const [h,setH] = useState(false);
+  const c = gc(m.pct);
+  return <div onMouseEnter={()=>setH(true)} onMouseLeave={()=>setH(false)} style={{margin:sub?"2px 4px":"3px 4px",borderRadius:7,padding:sub?"7px 6px":"10px 6px",background:c.bg,border:`2px solid ${c.bd}`,textAlign:"center",position:"relative",transition:"all 0.12s",cursor:"default",zIndex:h?9999:0}} className="hcell">
+    <div style={{fontSize:sub?15:18,fontWeight:900,color:"#000",lineHeight:1}}>{m.pct.toFixed(0)}%</div>
+    <div style={{fontSize:sub?9:10,color:"#000",marginTop:3,fontWeight:600}}>{m.val.toFixed(1)}/{m.ec.toFixed(1)}</div>
+    {m.pct>=100&&<div style={{position:"absolute",top:1,right:4,fontSize:sub?9:11}}>⚠️</div>}
+    {h&&<div style={{position:"absolute",bottom:"calc(100% + 8px)",left:"50%",transform:"translateX(-50%)",background:"#1a1a1a",color:"#fff",padding:"10px 14px",borderRadius:8,fontSize:12,whiteSpace:"nowrap",zIndex:99999,boxShadow:"0 8px 30px rgba(0,0,0,0.35)",lineHeight:1.6}}>
+      <div style={{fontWeight:800,marginBottom:4}}>{label}</div>
+      <div>Demand: {m.dem.toFixed(2)} FTE</div>
+      <div>Allocation: {m.alc.toFixed(2)} FTE</div>
+      <div>Raw Cap: {m.cap.toFixed(2)} FTE</div>
+      <div>Eff Cap ({capLabel}): {m.ec.toFixed(2)} FTE</div>
+      <div style={{color:m.ec-m.dem>0?"#86efac":"#fca5a5",marginTop:4,fontWeight:700}}>Buffer: {(m.ec-m.dem).toFixed(2)} FTE</div>
+      <div style={{position:"absolute",top:"100%",left:"50%",transform:"translateX(-50%)",width:0,height:0,borderLeft:"6px solid transparent",borderRight:"6px solid transparent",borderTop:"6px solid #1a1a1a"}}/>
+    </div>}
+  </div>;
+};
+
+// Editable cell for Demand Planner
+const EditCell = ({value, original, onChange}) => {
+  const [editing, setEditing] = useState(false);
+  const [tmp, setTmp] = useState("");
+  const changed = Math.abs(value - original) > 0.001;
+  const start = () => { setTmp(value.toFixed(2)); setEditing(true); };
+  const commit = () => { const v = parseFloat(tmp); if (!isNaN(v) && v >= 0) onChange(v); setEditing(false); };
+  const cancel = () => setEditing(false);
+
+  if (editing) return <input autoFocus value={tmp} onChange={e=>setTmp(e.target.value)}
+    onBlur={commit} onKeyDown={e=>{if(e.key==="Enter")commit();if(e.key==="Escape")cancel();}}
+    style={{width:54,fontSize:12,fontWeight:700,textAlign:"center",padding:"4px 2px",border:"2px solid #3b82f6",borderRadius:4,fontFamily:"inherit",background:"#eff6ff",outline:"none"}} />;
+
+  return <div onClick={start} style={{cursor:"pointer",padding:"4px 6px",borderRadius:4,fontSize:12,fontWeight:700,textAlign:"center",
+    background:changed?"#dbeafe":"transparent",border:changed?"2px solid #3b82f6":"2px solid transparent",color:"#000",minWidth:54,
+    transition:"all 0.15s"}} title="Click to edit">
+    {value.toFixed(2)}
+    {changed && <div style={{fontSize:8,color:"#3b82f6",fontWeight:600}}>was {original.toFixed(2)}</div>}
+  </div>;
+};
+
+function Dashboard() {
+  // Data state - initialized from embedded data, can be replaced via CSV upload
+  const [rawData, setRawData] = useState(() => {
+    const d = RAW.map(r => ({r:r[0],i:r[1],m:r[2],c:r[3],d:r[4],a:r[5]}));
+    EXTRA_CAP.forEach(ec => { ALL_MONTHS.forEach(m => { d.push({r:ec.r, i:"_Additional Capacity", m:m, c:ec.c, d:0, a:0}); }); });
+    return d;
+  });
+  const [allMonths, setAllMonths] = useState(ALL_MONTHS);
+  const [allRoles, setAllRoles] = useState(ALL_ROLES);
+  const [allInits, setAllInits] = useState(ALL_INITS);
+  const [dataLabel, setDataLabel] = useState("Loading...");
+
+  const GSHEET_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTjTjE5vlZWQZa-yNfYLCYhaz8YH6Kt87DBWca-yBA1r_JMJjbzkTRj4Aln1cL2BP4ozfsAGKJtojy_/pub?output=csv";
+
+  const parseCsvText = (text, label) => {
+    const lines = text.split('\n').filter(l => l.trim());
+    const headers = lines[0].split(',').map(h => h.trim().replace(/^\uFEFF/, ''));
+    const agg = {};
+    for (let i = 1; i < lines.length; i++) {
+      const vals = lines[i].split(',');
+      const row = {};
+      headers.forEach((h, j) => { row[h] = vals[j]?.trim() || ''; });
+      if (row['Initiative Name Sort'] === 'Available Capacity') continue;
+      const key = row['Job Profile'] + '||' + row['Initiative Name Sort'] + '||' + row['YearMonthText'];
+      if (!agg[key]) agg[key] = {r: row['Job Profile'], i: row['Initiative Name Sort'], m: row['YearMonthText'], c: 0, d: 0, a: 0};
+      agg[key].c += parseFloat(row['Capacity']) || 0;
+      agg[key].d += parseFloat(row['Demand']) || 0;
+      agg[key].a += parseFloat(row['Allocation']) || 0;
+    }
+    const newData = Object.values(agg).filter(d => d.r && d.m && (d.d > 0 || d.a > 0 || d.c > 0));
+    if (newData.length === 0) return;
+    const months = [...new Set(newData.map(d => d.m))].sort((a, b) => msk(a) - msk(b));
+    EXTRA_CAP.forEach(ec => { months.forEach(m => { newData.push({r:ec.r, i:"_Additional Capacity", m:m, c:ec.c, d:0, a:0}); }); });
+    const rd = {};
+    newData.forEach(d => { rd[d.r] = (rd[d.r] || 0) + d.d; });
+    const roles = [...new Set(newData.map(d => d.r))].filter(r => rd[r] > 0 || EXTRA_CAP.some(ec => ec.r === r)).sort((a, b) => (rd[b] || 0) - (rd[a] || 0));
+    const inits = [...new Set(newData.map(d => d.i))].sort();
+    setRawData(newData);
+    setAllMonths(months);
+    setAllRoles(roles);
+    setAllInits(inits);
+    setAr(new Set(DEF_ROLES.filter(r => roles.includes(r))));
+    setAdjustments({});
+    setActiveSlider(null);
+    setRi(new Set());
+    setDataLabel(label);
+    const now = new Date();
+    const moNames = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+    const cur = now.getFullYear() + "-" + moNames[now.getMonth()];
+    setSm(months.find(m => m === cur) || months.find(m => msk(m) >= msk(cur)) || months[0]);
+    setEm(months[months.length - 1]);
+  };
+
+  // Auto-fetch from Google Sheets on load
+  useEffect(() => {
+    fetch(GSHEET_URL)
+      .then(res => { if (!res.ok) throw new Error('Failed'); return res.text(); })
+      .then(text => parseCsvText(text, "Google Sheets (Live)"))
+      .catch(() => setDataLabel("Embedded (offline)"));
+  }, []);
+
+  const handleCsvUpload = (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (evt) => parseCsvText(evt.target.result, file.name);
+    reader.readAsText(file);
+    e.target.value = '';
+  };
+
+  const [view,setView]=useState("heatmap");
+  const [met,setMet]=useState("demand");
+  const [cw,setCw]=useState(1);
+  const [sm,setSm]=useState(()=>{
+    const now=new Date();const moNames=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+    const cur=now.getFullYear()+"-"+moNames[now.getMonth()];
+    const match=allMonths.find(m=>m===cur);
+    return match||allMonths.find(m=>msk(m)>=msk(cur))||allMonths[0];
+  });
+  const [em,setEm]=useState(()=>allMonths[allMonths.length-1]);
+  const [ar,setAr]=useState(()=>new Set(DEF_ROLES.filter(r=>allRoles.includes(r))));
+  const [ri,setRi]=useState(()=>new Set());
+  // Demand planner state
+  const [planRole,setPlanRole]=useState("Developer");
+  const [adjustments,setAdjustments]=useState({});  // key: "role||init||month" -> {d: newDemand}
+  const [scenarioName,setScenarioName]=useState("Scenario 1");
+  const [savedScenarios,setSavedScenarios]=useState({});
+  const [activeSlider,setActiveSlider]=useState(null); // {init, direction, pct}
+
+  // Partial shift - applies a percentage of the shift
+  const applyPartialShift = (init, direction, pct, fromIdx) => {
+    setAdjustments(prev => {
+      const next = {...prev};
+      // ALWAYS start from original values
+      const origVals = months.map(m => {
+        const origRows = rawData.filter(d=>d.r===planRole&&d.i===init&&d.m===m);
+        return origRows.reduce((s,r)=>s+r.d, 0);
+      });
+
+      const fraction = pct / 100;
+      const newVals = [...origVals];
+
+      if (direction === "right" && fromIdx < months.length - 1) {
+        const moved = origVals[fromIdx] * fraction;
+        newVals[fromIdx] = origVals[fromIdx] - moved;
+        newVals[fromIdx + 1] = origVals[fromIdx + 1] + moved;
+      } else if (direction === "left" && fromIdx > 0) {
+        const moved = origVals[fromIdx] * fraction;
+        newVals[fromIdx] = origVals[fromIdx] - moved;
+        newVals[fromIdx - 1] = origVals[fromIdx - 1] + moved;
+      }
+
+      for (let mi = 0; mi < months.length; mi++) {
+        const aggKey = "AGG||"+planRole+"||"+init+"||"+months[mi];
+        next[aggKey] = {d: Math.max(0, newVals[mi])};
+        const rows = rawData.filter(d=>d.r===planRole&&d.i===init&&d.m===months[mi]);
+        rows.forEach(r => { next[r.r+"||"+r.i+"||"+r.m] = {d: 0}; });
+      }
+      return next;
+    });
+  };
+
+  const tI=i=>{setRi(p=>{const n=new Set(p);n.has(i)?n.delete(i):n.add(i);return n;});};
+  const tR=r=>{setAr(p=>{const n=new Set(p);n.has(r)?n.delete(r):n.add(r);return n;});};
+
+  const months=useMemo(()=>{const s=msk(sm),e=msk(em);return allMonths.filter(m=>{const k=msk(m);return k>=s&&k<=e;});},[sm,em]);
+  const cl=cw===1?"100%":cw===0.8?"80%":"65%";
+
+  // Apply adjustments to data
+  const getAdjustedData = useCallback(() => {
+    return rawData.map(d => {
+      const key = d.r+"||"+d.i+"||"+d.m;
+      if (adjustments[key]) return {...d, d: adjustments[key].d};
+      return d;
+    });
+  }, [adjustments]);
+
+  const adjData = useMemo(() => getAdjustedData(), [getAdjustedData]);
+  const filt=useMemo(()=>adjData.filter(d=>ar.has(d.r)&&months.includes(d.m)),[ar,months,adjData]);
+
+  const rim=useMemo(()=>{const a={};filt.forEach(d=>{const k=d.r+"||"+d.i+"||"+d.m;if(!a[k])a[k]={r:d.r,i:d.i,m:d.m,c:0,d:0,a:0};a[k].c+=d.c;a[k].d+=d.d;a[k].a+=d.a;});
+    // Apply AGG overrides
+    Object.keys(adjustments).forEach(k=>{if(k.startsWith("AGG||")){const p=k.split("||");const role=p[1],init=p[2],month=p[3];const rk=role+"||"+init+"||"+month;if(a[rk]){a[rk].d=adjustments[k].d;}else{a[rk]={r:role,i:init,m:month,c:0,d:adjustments[k].d,a:0};}}});
+    return Object.values(a);},[filt,adjustments]);
+
+  const heatmap=useMemo(()=>{
+    return [...ar].map(role=>{
+      const ms=months.map(m=>{
+        let tc=0,td=0,ta=0,rd=0,ra=0;
+        rim.filter(x=>x.r===role&&x.m===m).forEach(x=>{if(ri.has(x.i)){rd+=x.d;ra+=x.a;}tc+=x.c;td+=x.d;ta+=x.a;});
+        const ad=Math.max(0,td-rd),aa=Math.max(0,ta-ra),v=met==="demand"?ad:aa,ec=tc*cw;
+        return {m,pct:ec>0?(v/ec)*100:0,cap:tc,ec,val:v,dem:ad,alc:aa};
+      });
+      return {role,ms,avg:ms.length?ms.reduce((s,x)=>s+x.pct,0)/ms.length:0};
+    }).sort((a,b)=>b.avg-a.avg);
+  },[ar,months,rim,ri,met,cw]);
+
+  const totals=useMemo(()=>months.map(m=>{
+    let tc=0,td=0,ta=0,rd=0,ra=0;
+    rim.filter(x=>x.m===m).forEach(x=>{if(ri.has(x.i)){rd+=x.d;ra+=x.a;}tc+=x.c;td+=x.d;ta+=x.a;});
+    const ad=Math.max(0,td-rd),aa=Math.max(0,ta-ra),v=met==="demand"?ad:aa,ec=tc*cw;
+    return {m,pct:ec>0?(v/ec)*100:0,cap:tc,ec,val:v};
+  }),[months,rim,ri,met,cw]);
+
+  const detail=useMemo(()=>[...ar].map(role=>{
+    const tms=months.map(m=>{
+      let tc=0,td=0,ta=0,rd=0,ra=0;
+      rim.filter(x=>x.r===role&&x.m===m).forEach(x=>{if(ri.has(x.i)){rd+=x.d;ra+=x.a;}tc+=x.c;td+=x.d;ta+=x.a;});
+      const ad=Math.max(0,td-rd),aa=Math.max(0,ta-ra),v=met==="demand"?ad:aa,ec=tc*cw;
+      return {m,pct:ec>0?(v/ec)*100:0,cap:tc,ec,val:v,dem:ad,alc:aa};
+    });
+    const aI=[...new Set(rim.filter(x=>x.r===role).map(x=>x.i))].filter(i=>!ri.has(i));
+    const id=aI.map(init=>{
+      const ims=months.map(m=>{
+        const dd=rim.find(x=>x.r===role&&x.i===init&&x.m===m);
+        if(!dd)return {m,pct:0,cap:0,ec:0,val:0,dem:0,alc:0};
+        let fc=0;ri.forEach(rr=>{const mm=rim.find(x=>x.r===role&&x.i===rr&&x.m===m);if(mm)fc+=mm.c;});
+        let tad=0;aI.forEach(ai=>{const mm=rim.find(x=>x.r===role&&x.i===ai&&x.m===m);if(mm)tad+=(met==="demand"?mm.d:mm.a);});
+        const v=met==="demand"?dd.d:dd.a,pr=tad>0?v/tad:0,bc=fc*pr,ac=dd.c+bc,ec=ac*cw;
+        return {m,pct:ec>0?(v/ec)*100:0,cap:ac,ec,val:v,dem:dd.d,alc:dd.a};
+      });
+      return {init,ms:ims,avg:ims.reduce((s,x)=>s+x.pct,0)/ims.length,td:ims.reduce((s,x)=>s+x.dem,0)};
+    }).filter(x=>x.td>0).sort((a,b)=>b.avg-a.avg);
+    return {role,tms,id};
+  }),[ar,months,rim,ri,met,cw]);
+
+  // Demand planner data
+  const planData = useMemo(() => {
+    // Include initiatives from original data AND from any AGG adjustments
+    const roleInits = new Set(adjData.filter(d=>d.r===planRole&&d.i!=="Available Capacity").map(d=>d.i));
+    // Also check AGG keys for initiatives shifted into months that had no original data
+    Object.keys(adjustments).forEach(k => {
+      if (k.startsWith("AGG||"+planRole+"||")) {
+        const parts = k.split("||");
+        if (parts[2] && parts[2] !== "Available Capacity") roleInits.add(parts[2]);
+      }
+    });
+    return [...roleInits].map(init => {
+      const monthVals = months.map(m => {
+        // Check for AGG override first
+        const aggKey = "AGG||"+planRole+"||"+init+"||"+m;
+        const origRows = rawData.filter(d=>d.r===planRole&&d.i===init&&d.m===m);
+        const origDem = origRows.reduce((s,r)=>s+r.d, 0);
+        const cap = origRows.reduce((s,r)=>s+r.c, 0);
+        let dem;
+        if (adjustments[aggKey] !== undefined) {
+          dem = adjustments[aggKey].d;
+        } else {
+          const rows = adjData.filter(d=>d.r===planRole&&d.i===init&&d.m===m);
+          dem = rows.reduce((s,r)=>s+r.d, 0);
+        }
+        return {m, dem, origDem, cap};
+      });
+      const totalDem = monthVals.reduce((s,v)=>s+v.dem,0);
+      return {init, monthVals, totalDem};
+    }).filter(x=>x.totalDem>0 || x.monthVals.some(v=>v.origDem>0)).sort((a,b)=>b.monthVals.reduce((s,v)=>s+v.origDem,0)-a.monthVals.reduce((s,v)=>s+v.origDem,0));
+  }, [adjData, adjustments, planRole, months]);
+
+  // Planner: update demand for a role+init+month
+  const updateDemand = (init, month, newVal) => {
+    setAdjustments(prev => {
+      const next = {...prev};
+      // Use AGG key as the primary override
+      const aggKey = "AGG||"+planRole+"||"+init+"||"+month;
+      next[aggKey] = {d: newVal};
+      // Zero out individual row adjustments so they don't conflict
+      const rows = rawData.filter(d=>d.r===planRole&&d.i===init&&d.m===month);
+      rows.forEach(r => { next[r.r+"||"+r.i+"||"+r.m] = {d: 0}; });
+      return next;
+    });
+  };
+
+  // Shift demand right (delay by 1 month)
+  const shiftRight = (init) => {
+    setAdjustments(prev => {
+      const next = {...prev};
+      // Get current demand totals for each month
+      const vals = months.map(m => {
+        // Check for aggregate override first
+        const aggKey = "AGG||"+planRole+"||"+init+"||"+m;
+        if (next[aggKey] !== undefined) return {m, dem: next[aggKey].d};
+        const rows = adjData.filter(d=>d.r===planRole&&d.i===init&&d.m===m);
+        return {m, dem: rows.reduce((s,r)=>s+r.d, 0)};
+      });
+      // Shift: each month gets previous month's value, first month gets 0
+      for (let mi = months.length-1; mi >= 0; mi--) {
+        const newVal = mi === 0 ? 0 : vals[mi-1].dem;
+        const aggKey = "AGG||"+planRole+"||"+init+"||"+months[mi];
+        next[aggKey] = {d: newVal};
+        // Also zero out individual row adjustments so they don't conflict
+        const rows = rawData.filter(d=>d.r===planRole&&d.i===init&&d.m===months[mi]);
+        rows.forEach(r => { next[r.r+"||"+r.i+"||"+r.m] = {d: 0}; });
+      }
+      return next;
+    });
+  };
+
+  const shiftLeft = (init) => {
+    setAdjustments(prev => {
+      const next = {...prev};
+      const vals = months.map(m => {
+        const aggKey = "AGG||"+planRole+"||"+init+"||"+m;
+        if (next[aggKey] !== undefined) return {m, dem: next[aggKey].d};
+        const rows = adjData.filter(d=>d.r===planRole&&d.i===init&&d.m===m);
+        return {m, dem: rows.reduce((s,r)=>s+r.d, 0)};
+      });
+      for (let mi = 0; mi < months.length; mi++) {
+        const newVal = mi === months.length-1 ? 0 : vals[mi+1].dem;
+        const aggKey = "AGG||"+planRole+"||"+init+"||"+months[mi];
+        next[aggKey] = {d: newVal};
+        const rows = rawData.filter(d=>d.r===planRole&&d.i===init&&d.m===months[mi]);
+        rows.forEach(r => { next[r.r+"||"+r.i+"||"+r.m] = {d: 0}; });
+      }
+      return next;
+    });
+  };
+
+  // Save/load scenarios
+  const saveScenario = () => {
+    setSavedScenarios(prev => ({...prev, [scenarioName]: {...adjustments}}));
+  };
+  const loadScenario = (name) => {
+    setAdjustments(savedScenarios[name] || {});
+    setScenarioName(name);
+  };
+
+  const adjCount = Object.keys(adjustments).length;
+  const cc=heatmap.filter(d=>d.ms.some(m=>m.pct>=90)).length;
+  const ao=totals.length?totals.reduce((s,o)=>s+o.pct,0)/totals.length:0;
+  const gt=`200px repeat(${months.length},1fr) 70px`;
+
+  return <div style={{fontFamily:"'Segoe UI',-apple-system,sans-serif",background:"#f0efeb",color:"#000",minHeight:"100vh",padding:"24px 28px",maxWidth:1200,margin:"0 auto"}}>
+    <style>{`@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}*{box-sizing:border-box;margin:0;padding:0}.hcell:hover{transform:scale(1.06);z-index:9999;box-shadow:0 4px 16px rgba(0,0,0,.18)}.btn{padding:7px 14px;border:2px solid #bbb;border-radius:6px;background:#fff;color:#000;cursor:pointer;font-family:inherit;font-size:12px;font-weight:700;transition:all .15s}.btn:hover{background:#e8e7e3}.btn.on{background:#1a1a1a;border-color:#1a1a1a;color:#fff}.bm{padding:5px 10px;border:2px solid #bbb;border-radius:5px;background:#fff;color:#000;cursor:pointer;font-family:inherit;font-size:11px;font-weight:700}.bm:hover{background:#e8e7e3}.bm.on{background:#dbeafe;border-color:#3b82f6;color:#1e40af}.chip{padding:4px 8px;border:2px solid #bbb;border-radius:6px;background:#fff;color:#000;cursor:pointer;font-family:inherit;font-size:10px;font-weight:600;margin:2px}.chip.off{background:#f5f5f5;border-color:#ddd;color:#999;text-decoration:line-through}.chip.rm{background:#fee2e2;border-color:#f87171;color:#991b1b;text-decoration:line-through}`}</style>
+
+    {/* Header */}
+    <div style={{marginBottom:20,display:"flex",justifyContent:"space-between",alignItems:"flex-start",flexWrap:"wrap",gap:12}}>
+      <div>
+        <div style={{fontSize:10,color:"#555",letterSpacing:2.5,textTransform:"uppercase",fontWeight:700,marginBottom:4}}>Resource Capacity Report</div>
+        <h1 style={{fontSize:24,fontWeight:800,letterSpacing:-0.5}}>IT Workforce Utilization</h1>
+        <div style={{fontSize:12,marginTop:2,fontWeight:500}}>{months[0]} – {months[months.length-1]} · {ar.size} Roles{adjCount>0?` · ${adjCount} demand adjustments`:""}</div>
+      </div>
+      <div style={{display:"flex",alignItems:"center",gap:8,flexWrap:"wrap"}}>
+        <label style={{padding:"7px 14px",border:"2px solid #3b82f6",borderRadius:6,background:"#eff6ff",color:"#1e40af",cursor:"pointer",fontFamily:"inherit",fontSize:12,fontWeight:700}}>
+          📁 Load CSV
+          <input type="file" accept=".csv" onChange={handleCsvUpload} style={{display:"none"}} />
+        </label>
+        {dataLabel !== "Embedded" && <span style={{fontSize:10,fontWeight:600,color:"#1e40af"}}>{dataLabel}</span>}
+        <div style={{display:"flex",alignItems:"center",gap:8,background:adjCount>0?"#dbeafe":"#fecaca",border:`2px solid ${adjCount>0?"#3b82f6":"#f87171"}`,borderRadius:8,padding:"8px 14px"}}>
+          {adjCount>0?<><span style={{fontSize:13,fontWeight:800,color:"#1e40af"}}>📊 Scenario Active: {adjCount} changes</span></>
+          :<><Dot p={100}/><span style={{fontSize:13,fontWeight:800}}>{cc} of {ar.size} roles critical</span></>}
+        </div>
+      </div>
+    </div>
+
+    {/* Controls row */}
+    <div style={{display:"flex",gap:10,marginBottom:12,flexWrap:"wrap",alignItems:"center"}}>
+      <div style={{background:"#fff",border:"2px solid #ccc",borderRadius:8,padding:"8px 14px",display:"flex",alignItems:"center",gap:6}}>
+        <span style={{fontSize:11,fontWeight:700}}>Capacity:</span>
+        {[1,0.8,0.65].map(w=><button key={w} className={`btn ${cw===w?"on":""}`} onClick={()=>setCw(w)} style={{padding:"4px 10px",fontSize:11}}>{w===1?"100%":w===0.8?"80%":"65%"}</button>)}
+      </div>
+      <div style={{background:"#fff",border:"2px solid #ccc",borderRadius:8,padding:"8px 14px",display:"flex",alignItems:"center",gap:6}}>
+        <span style={{fontSize:11,fontWeight:700}}>Range:</span>
+        <select value={sm} onChange={e=>setSm(e.target.value)} style={{fontFamily:"inherit",fontSize:11,fontWeight:600,padding:"3px 6px",border:"2px solid #bbb",borderRadius:4}}>
+          {allMonths.map(m=><option key={m} value={m}>{m}</option>)}
+        </select>
+        <span style={{fontWeight:700}}>to</span>
+        <select value={em} onChange={e=>setEm(e.target.value)} style={{fontFamily:"inherit",fontSize:11,fontWeight:600,padding:"3px 6px",border:"2px solid #bbb",borderRadius:4}}>
+          {allMonths.map(m=><option key={m} value={m}>{m}</option>)}
+        </select>
+      </div>
+      <div style={{display:"flex",gap:4}}>
+        <button className={`btn ${view==="heatmap"?"on":""}`} onClick={()=>setView("heatmap")}>Role Heatmap</button>
+        <button className={`btn ${view==="detail"?"on":""}`} onClick={()=>setView("detail")}>Role Details</button>
+        <button className={`btn ${view==="planner"?"on":""}`} onClick={()=>setView("planner")} style={{background:view==="planner"?"#1e40af":undefined,borderColor:view==="planner"?"#1e40af":undefined,color:view==="planner"?"#fff":undefined}}>Demand Planner</button>
+      </div>
+      {view!=="planner"&&<div style={{display:"flex",gap:4,alignItems:"center"}}>
+        <button className={`bm ${met==="demand"?"on":""}`} onClick={()=>setMet("demand")}>Demand</button>
+        <button className={`bm ${met==="allocation"?"on":""}`} onClick={()=>setMet("allocation")}>Allocation</button>
+      </div>}
+    </div>
+
+    {/* Role filter - not shown in planner */}
+    {view!=="planner"&&<>
+      <div style={{background:"#fff",border:"2px solid #ccc",borderRadius:8,padding:"8px 14px",marginBottom:10}}>
+        <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:4}}>
+          <span style={{fontSize:11,fontWeight:800}}>Roles ({ar.size}/{allRoles.length})</span>
+          <div style={{display:"flex",gap:4}}>
+            <button className="btn" style={{padding:"2px 8px",fontSize:10}} onClick={()=>setAr(new Set(allRoles))}>All</button>
+            <button className="btn" style={{padding:"2px 8px",fontSize:10}} onClick={()=>setAr(new Set())}>None</button>
+            <button className="btn" style={{padding:"2px 8px",fontSize:10}} onClick={()=>setAr(new Set(DEF_ROLES.filter(r=>allRoles.includes(r))))}>Default</button>
+          </div>
+        </div>
+        <div style={{maxHeight:80,overflowY:"auto"}}>{allRoles.map(r=><button key={r} className={`chip ${ar.has(r)?"":"off"}`} onClick={()=>tR(r)}>{r}</button>)}</div>
+      </div>
+
+      <div style={{background:"#fff",border:"2px solid #ccc",borderRadius:8,padding:"8px 14px",marginBottom:14}}>
+        <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:4}}>
+          <span style={{fontSize:11,fontWeight:800}}>What-If: Remove Initiatives {ri.size>0&&<span style={{color:"#dc2626"}}>({ri.size} removed)</span>}</span>
+          {ri.size>0&&<button className="btn" style={{padding:"2px 8px",fontSize:10}} onClick={()=>setRi(new Set())}>Reset</button>}
+        </div>
+        <div style={{maxHeight:80,overflowY:"auto"}}>{allInits.map(i=><button key={i} className={`chip ${ri.has(i)?"rm":""}`} onClick={()=>tI(i)}>{ri.has(i)?"✕ ":""}{i}</button>)}</div>
+      </div>
+    </>}
+
+    {/* Summary cards */}
+    {view!=="planner"&&<div style={{display:"grid",gridTemplateColumns:`repeat(${Math.min(months.length,6)},1fr)`,gap:10,marginBottom:16}}>
+      {totals.map((s,i)=>{const c=gc(s.pct);return <div key={i} style={{background:"#fff",borderRadius:8,padding:"12px",border:`2px solid ${s.pct>=80?c.bd:"#ccc"}`}}>
+        <div style={{fontSize:11,fontWeight:700,marginBottom:6}}>{s.m}</div>
+        <div style={{display:"flex",alignItems:"baseline",gap:2}}><span style={{fontSize:28,fontWeight:900,lineHeight:1}}>{s.pct.toFixed(0)}</span><span style={{fontSize:13,fontWeight:700}}>%</span></div>
+        <div style={{fontSize:10,marginTop:3,fontWeight:500}}>{s.val.toFixed(1)}/{s.ec.toFixed(1)} eff FTE</div>
+        <div style={{marginTop:8,height:6,background:"#ddd",borderRadius:3,overflow:"hidden"}}><div style={{height:"100%",width:`${Math.min(s.pct,100)}%`,background:c.bd,borderRadius:3}}/></div>
+      </div>;})}
+    </div>}
+
+    {/* Heatmap */}
+    {view==="heatmap"&&<div style={{background:"#fff",borderRadius:10,border:"2px solid #ccc",overflowX:"auto",overflowY:"visible"}}>
+      <div style={{display:"grid",gridTemplateColumns:gt,padding:"10px 16px 8px",borderBottom:"2px solid #ddd",background:"#f5f4f0",minWidth:600}}>
+        <div style={{fontSize:10,fontWeight:800,letterSpacing:1}}>ROLE</div>
+        {months.map(m=><div key={m} style={{fontSize:10,fontWeight:800,textAlign:"center"}}>{m}</div>)}
+        <div style={{fontSize:10,fontWeight:800,textAlign:"center"}}>AVG</div>
+      </div>
+      {heatmap.map((row,ri)=><div key={ri} style={{display:"grid",gridTemplateColumns:gt,padding:"4px 16px",borderBottom:"1px solid #e5e4e0",minWidth:600}}>
+        <div style={{fontSize:12,fontWeight:700,display:"flex",alignItems:"center",paddingRight:8}}><Dot p={row.avg}/>{row.role}</div>
+        {row.ms.map((m,mi)=><Cell key={mi} m={m} sub={false} label={row.role} capLabel={cl}/>)}
+        <div style={{display:"flex",alignItems:"center",justifyContent:"center",fontSize:14,fontWeight:900}}>{row.avg.toFixed(0)}%</div>
+      </div>)}
+      <div style={{display:"grid",gridTemplateColumns:gt,padding:"12px 16px",borderTop:"3px solid #000",background:"#f5f4f0",minWidth:600}}>
+        <div style={{fontSize:12,fontWeight:900}}>TOTAL</div>
+        {totals.map((s,i)=><div key={i} style={{textAlign:"center",fontSize:14,fontWeight:900}}>{s.pct.toFixed(0)}%</div>)}
+        <div style={{textAlign:"center",fontSize:14,fontWeight:900}}>{ao.toFixed(0)}%</div>
+      </div>
+    </div>}
+
+    {/* Detail */}
+    {view==="detail"&&<div style={{background:"#fff",borderRadius:10,border:"2px solid #ccc",overflowX:"auto",overflowY:"visible"}}>
+      <div style={{display:"grid",gridTemplateColumns:gt,padding:"10px 16px 8px 50px",borderBottom:"2px solid #ddd",background:"#f5f4f0",minWidth:600}}>
+        <div style={{fontSize:10,fontWeight:800,letterSpacing:1}}>ROLE / INITIATIVE</div>
+        {months.map(m=><div key={m} style={{fontSize:10,fontWeight:800,textAlign:"center"}}>{m}</div>)}
+        <div style={{fontSize:10,fontWeight:800,textAlign:"center"}}>AVG</div>
+      </div>
+      {detail.map((g,gi)=><div key={gi}>
+        <div style={{background:"#f5f4f0",borderTop:gi>0?"2px solid #ccc":"none"}}>
+          <div style={{display:"grid",gridTemplateColumns:gt,padding:"4px 16px",minWidth:600}}>
+            <div style={{fontSize:13,fontWeight:700,display:"flex",alignItems:"center"}}><Dot p={g.tms.reduce((s,x)=>s+x.pct,0)/g.tms.length}/>{g.role}</div>
+            {g.tms.map((m,mi)=><Cell key={mi} m={m} sub={false} label={g.role} capLabel={cl}/>)}
+            <div style={{display:"flex",alignItems:"center",justifyContent:"center",fontSize:14,fontWeight:900}}>{(g.tms.reduce((s,x)=>s+x.pct,0)/g.tms.length).toFixed(0)}%</div>
+          </div>
+        </div>
+        {g.id.map((init,ii)=><div key={ii} style={{display:"grid",gridTemplateColumns:gt,padding:"2px 16px 2px 34px",borderBottom:"1px solid #eee",minWidth:600}}>
+          <div style={{fontSize:11,fontWeight:600,display:"flex",alignItems:"center",paddingRight:8}}><span style={{width:8,marginRight:8}}/>{init.init}</div>
+          {init.ms.map((m,mi)=><Cell key={mi} m={m} sub={true} label={init.init} capLabel={cl}/>)}
+          <div style={{display:"flex",alignItems:"center",justifyContent:"center",fontSize:12,fontWeight:900}}>{init.avg.toFixed(0)}%</div>
+        </div>)}
+      </div>)}
+    </div>}
+
+    {/* ========== DEMAND PLANNER ========== */}
+    {view==="planner"&&<div>
+      {/* Planner controls */}
+      <div style={{background:"#fff",border:"2px solid #3b82f6",borderRadius:10,padding:"16px 20px",marginBottom:14}}>
+        <div style={{display:"flex",justifyContent:"space-between",alignItems:"flex-start",flexWrap:"wrap",gap:12,marginBottom:12}}>
+          <div>
+            <div style={{fontSize:14,fontWeight:800,color:"#1e40af",marginBottom:4}}>📊 Demand Planner</div>
+            <div style={{fontSize:12,color:"#000",fontWeight:500}}>Click any demand value to edit. Use "Shift Right" to delay an initiative by one month. Changes flow through to the heatmap instantly.</div>
+          </div>
+          <div style={{display:"flex",gap:6,alignItems:"center"}}>
+            {adjCount>0&&<button className="btn" style={{padding:"5px 12px",fontSize:11,background:"#fee2e2",borderColor:"#f87171",color:"#991b1b"}} onClick={()=>{setAdjustments({});setActiveSlider(null);}}>Reset All ({adjCount})</button>}
+          </div>
+        </div>
+
+        {/* Role selector */}
+        <div style={{display:"flex",gap:8,alignItems:"center",marginBottom:12}}>
+          <span style={{fontSize:12,fontWeight:700}}>Role:</span>
+          <select value={planRole} onChange={e=>setPlanRole(e.target.value)} style={{fontFamily:"inherit",fontSize:12,fontWeight:600,padding:"5px 10px",border:"2px solid #bbb",borderRadius:6,minWidth:200}}>
+            {allRoles.map(r=><option key={r} value={r}>{r}</option>)}
+          </select>
+        </div>
+
+        {/* Scenario save/load */}
+        <div style={{display:"flex",gap:6,alignItems:"center",flexWrap:"wrap"}}>
+          <span style={{fontSize:11,fontWeight:700}}>Scenario:</span>
+          <input value={scenarioName} onChange={e=>setScenarioName(e.target.value)} style={{fontFamily:"inherit",fontSize:11,fontWeight:600,padding:"4px 8px",border:"2px solid #bbb",borderRadius:4,width:140}}/>
+          <button className="btn" style={{padding:"4px 10px",fontSize:11}} onClick={saveScenario}>Save</button>
+          {Object.keys(savedScenarios).map(name=><button key={name} className="btn" style={{padding:"4px 10px",fontSize:11,background:name===scenarioName?"#dbeafe":undefined,borderColor:name===scenarioName?"#3b82f6":undefined}} onClick={()=>loadScenario(name)}>{name}</button>)}
+        </div>
+      </div>
+
+      {/* Editable demand table */}
+      <div style={{background:"#fff",borderRadius:10,border:"2px solid #ccc",overflow:"auto"}}>
+        <table style={{width:"100%",borderCollapse:"collapse",minWidth:600}}>
+          <thead>
+            <tr style={{background:"#f5f4f0",borderBottom:"2px solid #ddd"}}>
+              <th style={{textAlign:"left",padding:"10px 14px",fontSize:11,fontWeight:800,letterSpacing:1,minWidth:220}}>INITIATIVE</th>
+              <th style={{textAlign:"center",padding:"10px 6px",fontSize:11,fontWeight:800,minWidth:50}}>ACTION</th>
+              {months.map(m=><th key={m} style={{textAlign:"center",padding:"10px 4px",fontSize:10,fontWeight:800}}>{m}</th>)}
+              <th style={{textAlign:"center",padding:"10px 8px",fontSize:11,fontWeight:800}}>TOTAL</th>
+            </tr>
+          </thead>
+          <tbody>
+            {planData.map((row,ri)=>{
+              const hasChanges = row.monthVals.some(v=>Math.abs(v.dem-v.origDem)>0.001);
+              const isSliding = activeSlider && activeSlider.init===row.init;
+              return <tr key={row.init} style={{borderBottom:"1px solid #e5e4e0",background:hasChanges?"#f0f7ff":"transparent"}}>
+                <td style={{padding:"8px 14px",fontSize:12,fontWeight:700}}>{row.init}</td>
+                <td style={{textAlign:"center",padding:"4px",minWidth:80}}>
+                  {isSliding ? (
+                    <div>
+                      <div style={{fontSize:9,fontWeight:800,color:"#1e40af",marginBottom:3}}>
+                        {months[activeSlider.fromIdx]}
+                      </div>
+                      <div style={{display:"flex",gap:2,justifyContent:"center",alignItems:"center",marginBottom:3}}>
+                        <button onClick={()=>{const p=Math.max(0,activeSlider.pct-5);setActiveSlider(s=>({...s,pct:p}));applyPartialShift(row.init,activeSlider.direction,p,activeSlider.fromIdx);}} style={{padding:"1px 5px",border:"2px solid #bbb",borderRadius:4,background:"#fff",cursor:"pointer",fontSize:11,fontWeight:800}}>−</button>
+                        <div style={{fontSize:14,fontWeight:900,color:"#1e40af",minWidth:35,textAlign:"center"}}>{activeSlider.pct}%</div>
+                        <button onClick={()=>{const p=Math.min(100,activeSlider.pct+5);setActiveSlider(s=>({...s,pct:p}));applyPartialShift(row.init,activeSlider.direction,p,activeSlider.fromIdx);}} style={{padding:"1px 5px",border:"2px solid #bbb",borderRadius:4,background:"#fff",cursor:"pointer",fontSize:11,fontWeight:800}}>+</button>
+                      </div>
+                      <div style={{display:"flex",gap:2,justifyContent:"center"}}>
+                        <button onClick={()=>setActiveSlider(null)} style={{padding:"2px 8px",border:"2px solid #22c55e",borderRadius:4,background:"#ecfdf5",cursor:"pointer",fontFamily:"inherit",fontSize:9,fontWeight:700,color:"#065f46"}}>Done</button>
+                        <button onClick={()=>{applyPartialShift(row.init,activeSlider.direction,0,activeSlider.fromIdx);setActiveSlider(null);}} style={{padding:"2px 8px",border:"2px solid #f87171",borderRadius:4,background:"#fef2f2",cursor:"pointer",fontFamily:"inherit",fontSize:9,fontWeight:700,color:"#991b1b"}}>Undo</button>
+                      </div>
+                    </div>
+                  ) : (
+                    <div style={{fontSize:9,color:"#888",fontWeight:500}}>Click a → or ← below</div>
+                  )}
+                </td>
+                {row.monthVals.map((v,mi)=>{
+                  const cellPct = v.cap > 0 ? (v.dem / (v.cap * cw)) * 100 : 0;
+                  const cellC = gc(cellPct);
+                  const changed = Math.abs(v.dem - v.origDem) > 0.001;
+                  const isSource = isSliding && activeSlider.fromIdx === mi;
+                  return <td key={mi} style={{textAlign:"center",padding:"4px 2px"}}>
+                    <div style={{background:changed?cellC.bg+"88":isSource?"#dbeafe":"transparent",borderRadius:4,padding:"2px 0",transition:"background 0.2s",border:isSource?"2px solid #3b82f6":"2px solid transparent"}}>
+                      <EditCell value={v.dem} original={v.origDem} onChange={(newVal)=>updateDemand(row.init, v.m, newVal)} />
+                    </div>
+                    <div style={{fontSize:8,color:"#888",marginTop:1}}>cap: {v.cap.toFixed(1)}</div>
+                    {!isSliding && v.dem > 0 && <div style={{display:"flex",gap:2,justifyContent:"center",marginTop:2}}>
+                      {mi > 0 && <button onClick={()=>{applyPartialShift(row.init,"left",100,mi);setActiveSlider({init:row.init,direction:"left",pct:100,fromIdx:mi});}} style={{padding:"1px 4px",border:"1px solid #bbb",borderRadius:3,background:"#fff",cursor:"pointer",fontSize:8,fontWeight:700}}>←</button>}
+                      {mi < months.length-1 && <button onClick={()=>{applyPartialShift(row.init,"right",100,mi);setActiveSlider({init:row.init,direction:"right",pct:100,fromIdx:mi});}} style={{padding:"1px 4px",border:"1px solid #bbb",borderRadius:3,background:"#fff",cursor:"pointer",fontSize:8,fontWeight:700}}>→</button>}
+                    </div>}
+                  </td>;
+                })}
+                <td style={{textAlign:"center",padding:"4px 8px",fontSize:12,fontWeight:800}}>{row.monthVals.reduce((s,v)=>s+v.dem,0).toFixed(1)}</td>
+              </tr>;
+            })}
+          </tbody>
+          <tfoot>
+            <tr style={{borderTop:"3px solid #000",background:"#f5f4f0"}}>
+              <td style={{padding:"10px 14px",fontSize:12,fontWeight:900}}>TOTAL</td>
+              <td></td>
+              {months.map(m=>{
+                const total = planData.reduce((s,row)=>{const v=row.monthVals.find(x=>x.m===m);return s+(v?v.dem:0);},0);
+                const origTotal = planData.reduce((s,row)=>{const v=row.monthVals.find(x=>x.m===m);return s+(v?v.origDem:0);},0);
+                const totalCap = planData.reduce((s,row)=>{const v=row.monthVals.find(x=>x.m===m);return s+(v?v.cap:0);},0);
+                const effCap = totalCap * cw;
+                const pct = effCap > 0 ? (total / effCap) * 100 : 0;
+                const c = gc(pct);
+                const changed = Math.abs(total-origTotal)>0.001;
+                return <td key={m} style={{textAlign:"center",padding:"6px 4px"}}>
+                  <div style={{background:c.bg,border:`2px solid ${c.bd}`,borderRadius:6,padding:"6px 4px",display:"inline-block",minWidth:70}}>
+                    <div style={{fontSize:11,fontWeight:900}}>{pct.toFixed(0)}%</div>
+                    <div style={{fontSize:12,fontWeight:800}}>{total.toFixed(1)}</div>
+                    <div style={{fontSize:8,color:"#000",fontWeight:600}}>{total.toFixed(1)}/{effCap.toFixed(1)}</div>
+                    {changed&&<div style={{fontSize:8,color:"#1e40af",fontWeight:700}}>was {origTotal.toFixed(1)}</div>}
+                  </div>
+                </td>;
+              })}
+              <td style={{textAlign:"center",padding:"10px 8px",fontSize:13,fontWeight:900}}>{planData.reduce((s,row)=>s+row.monthVals.reduce((ss,v)=>ss+v.dem,0),0).toFixed(1)}</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+
+      {/* Live utilization strip */}
+      <div style={{marginTop:14,background:"#fff",border:"2px solid #ccc",borderRadius:10,padding:"16px 18px"}}>
+        <div style={{fontSize:12,fontWeight:800,marginBottom:10}}>Live Utilization — {planRole}</div>
+        <div style={{display:"flex",gap:6,marginBottom:14}}>
+          {months.map(m => {
+            const total = planData.reduce((s,row)=>{const v=row.monthVals.find(x=>x.m===m);return s+(v?v.dem:0);},0);
+            const totalCap = planData.reduce((s,row)=>{const v=row.monthVals.find(x=>x.m===m);return s+(v?v.cap:0);},0);
+            const effCap = totalCap * cw;
+            const pct = effCap > 0 ? (total / effCap) * 100 : 0;
+            const c = gc(pct);
+            return <div key={m} style={{flex:1,textAlign:"center"}}>
+              <div style={{background:c.bg,border:`2px solid ${c.bd}`,borderRadius:8,padding:"10px 4px",marginBottom:4}}>
+                <div style={{fontSize:20,fontWeight:900}}>{pct.toFixed(0)}%</div>
+                <div style={{fontSize:9,fontWeight:600}}>{total.toFixed(1)}/{effCap.toFixed(1)}</div>
+              </div>
+              <div style={{fontSize:9,fontWeight:700,color:"#555"}}>{m}</div>
+            </div>;
+          })}
+        </div>
+
+        <div style={{fontSize:12,fontWeight:800,marginBottom:8}}>All Active Roles Overview</div>
+        {(() => {
+          const allRoleData = [...ar].map(role => {
+            const ms = months.map(m => {
+              let tc=0,td=0,ta=0;
+              const roleRows = adjData.filter(d=>d.r===role&&d.m===m&&d.i!=="Available Capacity");
+              roleRows.forEach(x=>{tc+=x.c;td+=x.d;ta+=x.a;});
+              const v = met==="demand"?td:ta;
+              const ec = tc*cw;
+              return {pct: ec>0?(v/ec)*100:0};
+            });
+            const avg = ms.length?ms.reduce((s,x)=>s+x.pct,0)/ms.length:0;
+            return {role, ms, avg};
+          }).sort((a,b)=>b.avg-a.avg);
+          return <div style={{maxHeight:200,overflowY:"auto"}}>
+            {allRoleData.map((row,ri) => <div key={ri} style={{display:"flex",alignItems:"center",gap:4,marginBottom:3}}>
+              <div style={{width:180,fontSize:10,fontWeight:700,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap",flexShrink:0}}>
+                <span style={{display:"inline-block",width:7,height:7,borderRadius:"50%",background:dc(row.avg),marginRight:5}}/>
+                {row.role}
+              </div>
+              {row.ms.map((m,mi)=>{const c=gc(m.pct);return <div key={mi} style={{flex:1,height:22,background:c.bg,border:`1px solid ${c.bd}`,borderRadius:3,display:"flex",alignItems:"center",justifyContent:"center"}}>
+                <span style={{fontSize:9,fontWeight:800}}>{m.pct.toFixed(0)}%</span>
+              </div>;})}
+              <div style={{width:40,textAlign:"right",fontSize:10,fontWeight:900,flexShrink:0}}>{row.avg.toFixed(0)}%</div>
+            </div>)}
+          </div>;
+        })()}
+        <div style={{display:"flex",gap:4,marginTop:8,paddingTop:6,borderTop:"1px solid #eee"}}>
+          <div style={{width:180,fontSize:9,fontWeight:700,color:"#888"}}>MONTH →</div>
+          {months.map(m=><div key={m} style={{flex:1,textAlign:"center",fontSize:8,fontWeight:700,color:"#888"}}>{m}</div>)}
+          <div style={{width:40,fontSize:9,fontWeight:700,color:"#888",textAlign:"right"}}>AVG</div>
+        </div>
+      </div>
+
+      {/* Initiative demand across all roles */}
+      <div style={{marginTop:14,background:"#fff",border:"2px solid #ccc",borderRadius:10,padding:"16px 18px"}}>
+        <div style={{fontSize:12,fontWeight:800,marginBottom:4}}>Initiative Demand — All Roles</div>
+        <div style={{fontSize:11,color:"#555",fontWeight:500,marginBottom:10}}>Total FTE demand per initiative across every role that contributes (filtered to initiatives where {planRole} has demand)</div>
+        {(() => {
+          // Find initiatives the selected role participates in
+          const roleInits = [...new Set(adjData.filter(d=>d.r===planRole&&d.i!=="Available Capacity"&&months.includes(d.m)).map(d=>d.i))];
+          // For each initiative, sum demand across ALL roles
+          const initData = roleInits.map(init => {
+            const ms = months.map(m => {
+              const allRows = adjData.filter(d=>d.i===init&&d.m===m);
+              const totalDem = allRows.reduce((s,r)=>s+r.d, 0);
+              const totalCap = allRows.reduce((s,r)=>s+r.c, 0);
+              // Break down by role
+              const roleBreakdown = {};
+              allRows.forEach(r => { roleBreakdown[r.r] = (roleBreakdown[r.r]||0) + r.d; });
+              return {m, dem: totalDem, cap: totalCap, roles: roleBreakdown};
+            });
+            const totalDem = ms.reduce((s,x)=>s+x.dem, 0);
+            return {init, ms, totalDem};
+          }).filter(x=>x.totalDem>0).sort((a,b)=>b.totalDem-a.totalDem);
+
+          const maxDem = Math.max(...initData.flatMap(x=>x.ms.map(m=>m.dem)), 1);
+
+          return <div>
+            {initData.map((row,ri) => <div key={ri} style={{marginBottom:12,paddingBottom:12,borderBottom:ri<initData.length-1?"1px solid #eee":"none"}}>
+              <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:6}}>
+                <span style={{fontSize:12,fontWeight:800}}>{row.init}</span>
+                <span style={{fontSize:11,color:"#555",fontWeight:600}}>Avg {(row.totalDem/months.length).toFixed(1)} FTE/mo</span>
+              </div>
+              <div style={{display:"flex",gap:6}}>
+                {row.ms.map((m,mi) => {
+                  const barH = (m.dem / maxDem) * 60;
+                  const planRoleDem = m.roles[planRole] || 0;
+                  const otherDem = m.dem - planRoleDem;
+                  const planPct = m.dem > 0 ? (planRoleDem / m.dem) * 100 : 0;
+                  return <div key={mi} style={{flex:1,textAlign:"center"}}>
+                    <div style={{height:65,display:"flex",alignItems:"flex-end",justifyContent:"center"}}>
+                      <div style={{width:"70%",height:Math.max(barH,3),borderRadius:"4px 4px 1px 1px",position:"relative",overflow:"hidden"}}>
+                        <div style={{position:"absolute",bottom:0,width:"100%",height:`${planPct}%`,background:"#3b82f6"}}/>
+                        <div style={{position:"absolute",top:0,width:"100%",height:`${100-planPct}%`,background:"#94a3b8"}}/>
+                      </div>
+                    </div>
+                    <div style={{fontSize:12,fontWeight:900,marginTop:4}}>{m.dem.toFixed(1)}</div>
+                    <div style={{fontSize:8,color:"#3b82f6",fontWeight:700}}>{planRoleDem.toFixed(1)} {planRole.split(" ")[0]}</div>
+                    <div style={{fontSize:8,color:"#888"}}>{m.m.split("-")[1]}</div>
+                  </div>;
+                })}
+              </div>
+              {/* Role breakdown */}
+              <div style={{marginTop:6,display:"flex",flexWrap:"wrap",gap:4}}>
+                {(() => {
+                  const allRoles = {};
+                  row.ms.forEach(m => Object.entries(m.roles).forEach(([r,d]) => { allRoles[r] = (allRoles[r]||0) + d; }));
+                  return Object.entries(allRoles).sort((a,b)=>b[1]-a[1]).map(([r,d],i) => 
+                    <span key={i} style={{fontSize:9,fontWeight:600,padding:"2px 6px",borderRadius:3,
+                      background:r===planRole?"#dbeafe":"#f5f5f5",border:`1px solid ${r===planRole?"#3b82f6":"#ddd"}`,
+                      color:r===planRole?"#1e40af":"#555"}}>
+                      {r}: {d.toFixed(1)}
+                    </span>
+                  );
+                })()}
+              </div>
+            </div>)}
+          </div>;
+        })()}
+      </div>
+    </div>}
+
+    {view!=="planner"&&<>
+      <div style={{display:"flex",gap:14,justifyContent:"center",marginTop:14,padding:"10px 16px",background:"#fff",borderRadius:8,border:"2px solid #ccc",flexWrap:"wrap"}}>
+        {[{l:"Critical ≥100%",bg:"#f87171",b:"#dc2626"},{l:"Severe 90–99%",bg:"#fca5a5",b:"#ef4444"},{l:"High 80–89%",bg:"#fcd34d",b:"#f59e0b"},{l:"Caution 70–79%",bg:"#fde68a",b:"#eab308"},{l:"OK <70%",bg:"#86efac",b:"#22c55e"}].map((x,i)=><div key={i} style={{display:"flex",alignItems:"center",gap:5}}><div style={{width:16,height:16,borderRadius:3,background:x.bg,border:`2px solid ${x.b}`}}/><span style={{fontSize:10,fontWeight:700}}>{x.l}</span></div>)}
+      </div>
+      <div style={{marginTop:12,padding:"14px 18px",background:cw<1?"#fecaca":ri.size>0?"#e0f2fe":adjCount>0?"#eff6ff":"#fef3c7",border:`2px solid ${cw<1?"#f87171":ri.size>0?"#38bdf8":adjCount>0?"#3b82f6":"#fbbf24"}`,borderRadius:8}}>
+        <div style={{fontSize:11,fontWeight:900,marginBottom:4}}>{adjCount>0?"📊 SCENARIO ACTIVE":ri.size>0?"📊 WHAT-IF":cw<1?"⚠ REALITY CHECK":"⚠ KEY FINDING"}</div>
+        <div style={{fontSize:12,lineHeight:1.7,fontWeight:500}}>
+          {adjCount>0?<><strong>{adjCount} demand adjustments</strong> from the Demand Planner are active. Portfolio at <strong>{ao.toFixed(0)}%</strong> ({cl} weighting).</>
+          :ri.size>0?<><strong>{ri.size} initiatives removed</strong>. Portfolio at <strong>{ao.toFixed(0)}%</strong> ({cl}). {ao>80?"Still under pressure.":ao>60?"More manageable.":"Meaningful headroom."}</>
+          :cw===1?<><strong>{cc} of {ar.size} roles at or above 90%.</strong> Any new demand forces trade-offs.</>
+          :<>At <strong>{cl} effective capacity</strong>, portfolio is at <strong>{ao.toFixed(0)}%</strong>. Most roles exceed safe levels.</>}
+        </div>
+      </div>
+    </>}
+    <div style={{textAlign:"center",marginTop:12,fontSize:9,color:"#888",fontWeight:600}}>Power BI Data · {cl} Capacity{adjCount>0?` · ${adjCount} adjustments`:""}{ri.size>0?` · ${ri.size} removed`:""}</div>
+  </div>;
+}
+
+
+ReactDOM.createRoot(document.getElementById('root')).render(React.createElement(Dashboard));
+</script>
+</body>
+</html>
